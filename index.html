@@ -110,7 +110,7 @@
 
   .container { max-width: 600px; margin: 0 auto; padding: 10px 12px; }
 
-  /* JIOHOTSTAR STYLE STACKED HERO CAROUSEL (Top News + Ad Slide) */
+  /* JIOHOTSTAR STYLE STACKED HERO CAROUSEL */
   .hotstar-wrap {
     position: relative;
     margin: 4px auto 14px;
@@ -122,7 +122,6 @@
     height: 310px;
     border-radius: 18px;
   }
-  /* Layered peek cards behind main card like JioHotstar */
   .hotstar-peek-2 {
     position: absolute; top: 14px; right: -18px; bottom: 14px; width: 40px;
     background: #334155; border-radius: 16px; opacity: 0.55; z-index: 1;
@@ -161,7 +160,6 @@
   .hotstar-sub {
     font-size: 12px; color: #e2e8f0; margin-top: 4px; font-weight: 600;
   }
-  /* JioHotstar Circular Action Buttons on Bottom Right */
   .hotstar-actions {
     position: absolute; right: 12px; bottom: 14px; z-index: 5;
     display: flex; flex-direction: column; gap: 9px;
@@ -276,6 +274,7 @@
     width: 100%; background: var(--royal-blue); color: #fff; border: none;
     padding: 11px; border-radius: 8px; font-size: 14px; font-weight: 800; cursor: pointer;
   }
+  .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
   .btn-success { background: #16a34a; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; font-weight: 700; font-size: 11.5px; cursor: pointer; }
   .btn-danger { background: #dc2626; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; font-weight: 700; font-size: 11.5px; cursor: pointer; }
   .btn-warn { background: #d97706; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; font-weight: 700; font-size: 11.5px; cursor: pointer; }
@@ -299,10 +298,9 @@
     display: none; align-items: center; justify-content: center; padding: 14px;
   }
   .modal-card { background: #fff; width: 100%; max-width: 440px; border-radius: 14px; padding: 16px; max-height: 88vh; overflow-y: auto; }
-  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-  .stat-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px; text-align: center; }
-  .stat-box strong { display: block; font-size: 20px; color: var(--royal-blue); font-family: 'Poppins', sans-serif; }
-  .stat-box span { font-size: 11px; font-weight: 700; color: #475569; }
+  .stat-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px; text-align: center; margin-bottom: 10px; }
+  .stat-box strong { display: block; font-size: 22px; color: var(--royal-blue); font-family: 'Poppins', sans-serif; }
+  .stat-box span { font-size: 12px; font-weight: 700; color: #475569; }
 </style>
 </head>
 <body>
@@ -442,11 +440,11 @@
       <div class="input-grp"><label>పాస్‌వర్డ్ *</label><input type="password" id="regPass" placeholder="కనీసం 6 అక్షరాలు"></div>
       <div class="input-grp"><label>మీ జిల్లా & మండలం *</label><input type="text" id="regArea" placeholder="ఉదా: ప్రకాశం - యర్రగొండపాలెం"></div>
       <div class="input-grp"><label>రిపోర్టర్ ఫోటో / ID కార్డు ఫోటో అప్‌లోడ్ *</label><input type="file" id="regPhoto" accept="image/*"></div>
-      <button class="btn-primary" onclick="handleReporterRegister()">రిజిస్టర్ & అడ్మిన్ అప్రూవల్‌కు పంపండి</button>
+      <button class="btn-primary" id="regSubmitBtn" onclick="handleReporterRegister()">రిజిస్టర్ & అడ్మిన్ అప్రూవల్‌కు పంపండి</button>
     </div>
   </div>
 
-  <!-- REPORTER DASHBOARD (Employees: ONLY Gallery Video Option, No YouTube Link) -->
+  <!-- REPORTER DASHBOARD -->
   <div id="reporterDashboard" style="display:none;">
     <div class="panel-box">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
@@ -458,21 +456,10 @@
         <button class="btn-danger" onclick="logoutUser()">లాగౌట్</button>
       </div>
 
-      <div style="font-size:12px;font-weight:800;color:#0d47a1;margin-bottom:6px;">
-        🗓️ ఈ నెల సంపాదన (<span id="repCurrentMonthLabel">Current Month</span>) — ప్రతి నెల 1న రీసెట్ అవుతుంది:
+      <div class="stat-box">
+        <strong id="repApprovedCount">0</strong>
+        <span>పబ్లిష్ అయిన మీ మొత్తం వార్తలు</span>
       </div>
-      <div class="stat-grid">
-        <div class="stat-box"><strong id="repApprovedCount">0</strong><span>ఈ నెల వార్తలు</span></div>
-        <div class="stat-box" style="background:#f0fdf4;border-color:#bbf7d0;"><strong id="repTotalEarned" style="color:#15803d;">₹0</strong><span>ఈ నెల మొత్తం (₹10/వార్త)</span></div>
-      </div>
-      <div style="font-size:12px;background:#fefce8;border:1px solid #fef08a;padding:8px;border-radius:8px;color:#854d0e;font-weight:700;margin-bottom:10px;">
-        💰 ఈ నెల చెల్లించినవి: <span id="repPaidAmount">₹0</span> | ఈ నెల బాకీ: <span id="repPendingAmount">₹0</span>
-      </div>
-
-      <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin-bottom:8px;">
-        <summary style="font-size:13px;font-weight:800;color:#072b6b;cursor:pointer;">📅 గత నెలల వాలెట్ హిస్టరీ (Old Months History)</summary>
-        <div id="repOldMonthsList" style="margin-top:8px;font-size:12px;"></div>
-      </details>
 
       <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;">
         <summary style="font-size:13px;font-weight:800;color:#072b6b;cursor:pointer;">🔑 పాస్‌వర్డ్ మార్చండి (Change Password)</summary>
@@ -484,7 +471,6 @@
       </details>
     </div>
 
-    <!-- EMPLOYEES: ONLY GALLERY VIDEO UPLOAD (No YouTube link field) -->
     <div class="panel-box" id="reporterPostBox" style="display:none;">
       <h3>✍️ కొత్త వార్త / వీడియో పంపండి</h3>
       <div class="input-grp"><label>వార్త శీర్షిక (Headline) *</label><input type="text" id="repNewsTitle" placeholder="తెలుగులో హెడ్‌లైన్ రాయండి..."></div>
@@ -542,7 +528,7 @@
       <button class="scope-pill" id="admPassTabBtn" onclick="switchAdminSub('adminPass', this)">🔐 అడ్మిన్ పాస్‌వర్డ్</button>
     </div>
 
-    <!-- SUB 1: DIRECT POST (BOTH ADMINS get Gallery Video + YouTube Link + Top News Checkbox) -->
+    <!-- SUB 1: DIRECT POST -->
     <div id="admSubPost" class="panel-box">
       <h3>⚡ డైరెక్ట్ పబ్లిష్ (Instant Live)</h3>
       <div class="input-grp"><label>శీర్షిక (Headline)</label><input type="text" id="admTitle" placeholder="హెడ్‌లైన్..."></div>
@@ -584,26 +570,29 @@
 
     <!-- SUB 2: PENDING NEWS APPROVALS -->
     <div id="admSubNews" class="panel-box" style="display:none;">
-      <h3>📰 రిపోర్టర్లు పంపిన వార్తలు (Approve చేస్తే +₹10 యాడ్ అవుతుంది)</h3>
+      <h3>📰 రిపోర్టర్లు పంపిన వార్తలు (Approve / Reject)</h3>
       <div id="pendingNewsList"></div>
     </div>
 
-    <!-- SUB 2B: CHOOSE TOP NEWS (JioHotstar Carousel) & DELETE LIVE NEWS -->
+    <!-- SUB 2B: CHOOSE TOP NEWS & DELETE LIVE NEWS -->
     <div id="admSubManageNews" class="panel-box" style="display:none;">
-      <h3>⭐ Top News ఎంపిక (JioHotstar Slider) & లైవ్ న్యూస్ డిలీట్</h3>
+      <h3>⭐ Top News ఎంపిక & లైవ్ న్యూస్ డిలీట్</h3>
       <p style="font-size:12px;color:#475569;margin-bottom:8px;"><strong>⭐ Top</strong> బటన్ నొక్కిన వార్తలు హోమ్ పేజీ టాప్ స్లైడర్‌లో కనిపిస్తాయి.</p>
       <div id="liveNewsManageList"></div>
     </div>
 
-    <!-- SUB 3: REPORTERS MONTHLY WALLET & 2ND ADMIN PROMOTION -->
+    <!-- SUB 3: REPORTERS APPROVAL, REJECT & 2ND ADMIN PROMOTION -->
     <div id="admSubEmp" class="panel-box" style="display:none;">
-      <h3>👥 రిపోర్టర్లు, నెలవారీ వాలెట్ (₹10/వార్త) & 2nd Admin</h3>
+      <h3>👥 రిపోర్టర్ల అప్రూవల్స్, రిజెక్ట్ & 2nd Admin</h3>
       <div id="employeesManageList"></div>
     </div>
 
     <!-- SUB 4: BREAKING TICKER, CUSTOMIZABLE AD BANNER & 2ND ADMIN AD APPROVAL -->
     <div id="admSubSettings" class="panel-box" style="display:none;">
       <h3>📢 బ్రేకింగ్ న్యూస్ & కస్టమ్ యాడ్ బ్యానర్</h3>
+
+      <!-- STATUS BANNER FOR 2ND ADMIN WHEN WAITING FOR MAIN ADMIN APPROVAL -->
+      <div id="secondAdminAdStatusBox" style="display:none;background:#eff6ff;border:1.5px solid #3b82f6;border-radius:10px;padding:10px;margin-bottom:12px;font-size:12.5px;font-weight:700;color:#1e3a8a;"></div>
 
       <!-- MAIN ADMIN: PENDING 2ND ADMIN AD APPROVAL REQUEST -->
       <div id="pendingAdRequestBox" style="display:none;background:#fef3c7;border:1.5px solid #f59e0b;border-radius:10px;padding:10px;margin-bottom:12px;"></div>
@@ -614,7 +603,6 @@
       <div class="input-grp"><label>Ad Banner Photo అప్‌లోడ్ (Gallery)</label><input type="file" id="setAdImgFile" accept="image/*"></div>
       <div class="input-grp"><label>లేదా Ad Banner Video అప్‌లోడ్ (Gallery MP4 — Max 750KB)</label><input type="file" id="setAdVidFile" accept="video/*"></div>
 
-      <!-- AD BANNER SIZE & FIT CUSTOMIZATION -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f8fafc;padding:9px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:10px;">
         <div class="input-grp" style="margin:0;">
           <label>Ad ఎత్తు (Banner Height)</label>
@@ -744,43 +732,11 @@
   let activeArticle = null;
   let readerFontSize = 17;
 
-  // Hotstar Carousel State
   let hsSlides = [];
   let hsIndex = 0;
   let hsTimer = null;
 
   setTimeout(() => { document.getElementById("splashScreen").classList.add("hide"); }, 1800);
-
-  function getCurrentMonthKey() {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-  }
-
-  function formatMonthLabel(key) {
-    if (!key) return "";
-    const [y, m] = key.split("-");
-    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    return `${months[parseInt(m, 10) - 1] || m} ${y}`;
-  }
-
-  async function ensureMonthlyRollover(rep) {
-    const curKey = getCurrentMonthKey();
-    const repMonth = rep.walletMonth || curKey;
-    if (repMonth !== curKey) {
-      const oldCount = rep.approvedCount || 0;
-      const oldEarned = oldCount * 10;
-      const oldPaid = rep.paidAmount || 0;
-      const history = Array.isArray(rep.monthlyHistory) ? [...rep.monthlyHistory] : [];
-      if (oldCount > 0 || oldEarned > 0) {
-        history.unshift({ month: repMonth, count: oldCount, earned: oldEarned, paid: oldPaid });
-      }
-      await updateDoc(doc(db, "reporters", rep.id), {
-        walletMonth: curKey, approvedCount: 0, paidAmount: 0, monthlyHistory: history
-      });
-    } else if (!rep.walletMonth) {
-      await updateDoc(doc(db, "reporters", rep.id), { walletMonth: curKey });
-    }
-  }
 
   function isMainAdminUser() {
     return currentUser && currentUser.role === "admin";
@@ -842,7 +798,6 @@
     });
   }
 
-  // SETTINGS & CUSTOMIZABLE AD BANNER LISTENER
   onSnapshot(doc(db, "settings", "main"), (snap) => {
     if (snap.exists()) {
       siteSettings = snap.data();
@@ -901,11 +856,14 @@
 
   onSnapshot(query(collection(db, "reporters"), orderBy("createdAtMs", "desc")), (snapshot) => {
     allReporters = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-    allReporters.forEach(r => ensureMonthlyRollover(r));
 
     if (currentUser && currentUser.role === "reporter") {
       const fresh = allReporters.find(r => r.email === currentUser.email);
-      if (fresh) {
+      if (!fresh) {
+        currentUser = null;
+        localStorage.removeItem("prajaa_user");
+        syncAuthUI();
+      } else {
         currentUser = { ...fresh, role: "reporter" };
         localStorage.setItem("prajaa_user", JSON.stringify(currentUser));
         syncAuthUI();
@@ -915,7 +873,6 @@
     updateBellBadge();
   });
 
-  // JIOHOTSTAR STYLE STACKED CAROUSEL (Admin-Selected Top News + Active Ad Banner)
   function renderHotstarCarousel() {
     const container = document.getElementById("hotstarCarouselSection");
     const approved = allNews.filter(n => n.status === "approved");
@@ -924,7 +881,6 @@
       return;
     }
 
-    // Use admin-selected Top News first; fallback to latest 3 posts if none marked yet
     let topList = approved.filter(n => n.isTopNews === true);
     if (topList.length === 0) topList = approved.slice(0, 3);
 
@@ -940,7 +896,6 @@
       };
     });
 
-    // Include Ad Banner inside the JioHotstar Stacked Slider if not deleted
     if (!siteSettings.adDeleted) {
       hsSlides.push({
         type: "ad",
@@ -1161,7 +1116,7 @@
 
     if (isSecond) {
       document.getElementById("adminPanelHeaderTitle").textContent = "🛡️ 2nd Admin Panel (Sub-Admin)";
-      document.getElementById("adminPanelSubTitle").textContent = "Videos + YouTube Link • Ad Changes Need Main Admin Approval";
+      document.getElementById("adminPanelSubTitle").textContent = "Videos + YouTube Link • Ad Post/Delete Needs Main Admin Approval";
       document.getElementById("mainAdminLogoutBtn").style.display = "none";
       document.getElementById("admSettingsTabBtn").style.display = "inline-block";
       document.getElementById("breakingEditGrp").style.display = "none";
@@ -1193,30 +1148,45 @@
 
   window.handleReporterRegister = async () => {
     const name = document.getElementById("regName").value.trim();
-    const phone = document.getElementById("regPhone").value.trim();
+    const phone = document.getElementById("regPhone").value.replace(/\D/g, "").slice(-10);
     const email = document.getElementById("regEmail").value.trim().toLowerCase();
     const password = document.getElementById("regPass").value.trim();
     const area = document.getElementById("regArea").value.trim();
     const photoFile = document.getElementById("regPhoto").files[0];
 
-    if (!name || !phone || !email || !password || !area || !photoFile) {
-      return alert("దయచేసి అన్ని వివరాలు మరియు ఫోటో / ID కార్డు అప్‌లోడ్ చేయండి.");
+    if (!name || phone.length < 10 || !email || !password || !area || !photoFile) {
+      return alert("దయచేసి అన్ని వివరాలు (10 అంకెల మొబైల్ నంబర్) మరియు ఫోటో / ID కార్డు అప్‌లోడ్ చేయండి.");
     }
-    if (allReporters.some(r => r.email === email)) return alert("ఈ ఈమెయిల్ ఇప్పటికే రిజిస్టర్ అయింది.");
 
-    const photoData = await compressImage(photoFile, 360, 0.7);
-    const newRep = {
-      name, phone, email, password, area, photo: photoData,
-      status: "pending", isSecondAdmin: false,
-      walletMonth: getCurrentMonthKey(),
-      approvedCount: 0, paidAmount: 0, monthlyHistory: [],
-      createdAtMs: Date.now()
-    };
-    const docRef = await addDoc(collection(db, "reporters"), newRep);
-    currentUser = { id: docRef.id, ...newRep, role: "reporter" };
-    localStorage.setItem("prajaa_user", JSON.stringify(currentUser));
-    syncAuthUI();
-    alert("రిజిస్ట్రేషన్ పూర్తయింది! Admin అప్రూవల్ తర్వాత వార్తలు & వీడియోలు పంపవచ్చు.");
+    const existing = allReporters.find(r =>
+      r.email === email || (r.phone || "").replace(/\D/g, "").slice(-10) === phone
+    );
+    if (existing) {
+      return alert("⚠️ ఈ ఈమెయిల్ లేదా మొబైల్ నంబర్‌తో ఇప్పటికే అకౌంట్ ఉంది! దయచేసి లాగిన్ అవ్వండి.");
+    }
+
+    const btn = document.getElementById("regSubmitBtn");
+    btn.disabled = true; btn.textContent = "రిజిస్టర్ అవుతోంది...";
+
+    try {
+      const photoData = await compressImage(photoFile, 360, 0.7);
+      const newRep = {
+        name, phone, email, password, area, photo: photoData,
+        status: "pending", isSecondAdmin: false,
+        approvedCount: 0,
+        createdAtMs: Date.now()
+      };
+      const docRef = await addDoc(collection(db, "reporters"), newRep);
+      currentUser = { id: docRef.id, ...newRep, role: "reporter" };
+      localStorage.setItem("prajaa_user", JSON.stringify(currentUser));
+      syncAuthUI();
+      alert("✅ రిజిస్ట్రేషన్ పూర్తయింది! Admin అప్రూవల్ తర్వాత వార్తలు & వీడియోలు పంపవచ్చు.");
+    } catch (e) {
+      alert("ఎర్రర్: " + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "రిజిస్టర్ & అడ్మిన్ అప్రూవల్‌కు పంపండి";
+    }
   };
 
   window.handleLogin = () => {
@@ -1276,35 +1246,9 @@
       ? `<span style="color:#16a34a;">✅ Approved Reporter ${currentUser.isSecondAdmin ? "• 🛡️ 2nd Admin" : ""}</span>`
       : `<span style="color:#d97706;">⏳ Admin Approval Pending</span>`;
     document.getElementById("reporterPostBox").style.display = isApp ? "block" : "none";
-
-    const curMonth = currentUser.walletMonth || getCurrentMonthKey();
-    document.getElementById("repCurrentMonthLabel").textContent = formatMonthLabel(curMonth);
-    const count = currentUser.approvedCount || 0;
-    const total = count * 10;
-    const paid = currentUser.paidAmount || 0;
-    document.getElementById("repApprovedCount").textContent = count;
-    document.getElementById("repTotalEarned").textContent = "₹" + total;
-    document.getElementById("repPaidAmount").textContent = "₹" + paid;
-    document.getElementById("repPendingAmount").textContent = "₹" + Math.max(0, total - paid);
-
-    const hist = Array.isArray(currentUser.monthlyHistory) ? currentUser.monthlyHistory : [];
-    const histBox = document.getElementById("repOldMonthsList");
-    if (hist.length === 0) {
-      histBox.innerHTML = `<p style="color:#64748b;">పాత నెలల రికార్డులు ఇంకా లేవు.</p>`;
-    } else {
-      histBox.innerHTML = hist.map(h => {
-        const due = Math.max(0, (h.earned || 0) - (h.paid || 0));
-        return `
-          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e2e8f0;">
-            <span><strong>${formatMonthLabel(h.month)}</strong> (${h.count} వార్తలు)</span>
-            <span>మొత్తం: ₹${h.earned} • ${due === 0 ? '<span style="color:#16a34a;font-weight:800;">Paid ✔</span>' : `<span style="color:#dc2626;font-weight:800;">Due ₹${due}</span>`}</span>
-          </div>
-        `;
-      }).join("");
-    }
+    document.getElementById("repApprovedCount").textContent = currentUser.approvedCount || 0;
   }
 
-  // SUBMIT NEWS (Employees: ONLY Gallery Video | Both Admins: Gallery Video + YouTube Link + Top News)
   window.submitNews = async (isAdmin) => {
     const title = document.getElementById(isAdmin ? "admTitle" : "repNewsTitle").value.trim();
     const category = document.getElementById(isAdmin ? "admCat" : "repNewsCat").value;
@@ -1348,7 +1292,7 @@
 
       alert(isAdmin
         ? "✅ వార్త / వీడియో లైవ్‌లో పబ్లిష్ అయింది!"
-        : "✅ మీ వార్త Admin Approval కోసం పంపబడింది! అప్రూవ్ అయిన వెంటనే ఈ నెల వాలెట్‌లో ₹10 యాడ్ అవుతుంది.");
+        : "✅ మీ వార్త Admin Approval కోసం పంపబడింది!");
     } catch (err) {
       alert("ఎర్రర్: " + err.message);
     } finally {
@@ -1359,9 +1303,22 @@
 
   function updateAdminDashboard() {
     const isMain = isMainAdminUser();
+    const isSecond = isSecondAdminUser();
     const pendNews = allNews.filter(n => n.status === "pending");
     const liveNews = allNews.filter(n => n.status === "approved");
-    const pendEmps = allReporters.filter(r => r.status === "pending");
+
+    const seenKeys = new Set();
+    const uniqueReporters = [];
+    for (const r of allReporters) {
+      const eKey = (r.email || "").toLowerCase();
+      const pKey = (r.phone || "").replace(/\D/g, "").slice(-10);
+      if ((eKey && seenKeys.has("e:" + eKey)) || (pKey && seenKeys.has("p:" + pKey))) continue;
+      if (eKey) seenKeys.add("e:" + eKey);
+      if (pKey) seenKeys.add("p:" + pKey);
+      uniqueReporters.push(r);
+    }
+
+    const pendEmps = uniqueReporters.filter(r => r.status === "pending");
     const hasPendingAd = siteSettings.pendingAdRequest ? 1 : 0;
 
     document.getElementById("pendNewsCnt").textContent = pendNews.length;
@@ -1377,7 +1334,17 @@
       alertBox.style.display = "none";
     }
 
-    // Main Admin: Show 2nd Admin Ad Approval Request Card
+    // 2nd Admin Status Banner when waiting for Main Admin Approval
+    const secAdBox = document.getElementById("secondAdminAdStatusBox");
+    if (isSecond && siteSettings.pendingAdRequest) {
+      const req = siteSettings.pendingAdRequest;
+      secAdBox.style.display = "block";
+      secAdBox.innerHTML = `⏳ మీ Ad రిక్వెస్ట్ (<strong>${req.action === "delete" ? "Ad Delete" : req.adTitle || "New Ad"}</strong>) Main Admin అప్రూవల్ కోసం వేచి ఉంది. అప్రూవ్ అయిన వెంటనే హోమ్ పేజీలో అప్‌డేట్ అవుతుంది.`;
+    } else {
+      secAdBox.style.display = "none";
+    }
+
+    // Main Admin: Pending 2nd Admin Ad Approval Box
     const pendAdBox = document.getElementById("pendingAdRequestBox");
     if (isMain && siteSettings.pendingAdRequest) {
       const req = siteSettings.pendingAdRequest;
@@ -1386,7 +1353,7 @@
         <h4 style="color:#92400e;font-size:14px;margin-bottom:4px;">📩 2nd Admin (${req.requestedBy}) Ad Approval Request:</h4>
         <div style="font-size:12px;color:#111;margin-bottom:6px;">
           చర్య: <strong>${req.action === "delete" ? "🗑️ పూర్తి Ad Delete చేయమని రిక్వెస్ట్" : "📢 కొత్త Ad అప్‌లోడ్ / మార్పు"}</strong><br>
-          ${req.action !== "delete" ? `Title: ${req.adTitle || '-'} | Size: ${req.adHeight}px (${req.adFit})` : ""}
+          ${req.action !== "delete" ? `Title: ${req.adTitle || '-'} | Subtitle: ${req.adSub || '-'} | Size: ${req.adHeight}px (${req.adFit})` : ""}
         </div>
         ${req.adImage ? `<img src="${req.adImage}" style="width:100%;max-height:130px;object-fit:contain;border-radius:6px;margin-bottom:6px;background:#000;">` : ""}
         ${req.adVideo ? `<video controls src="${req.adVideo}" style="width:100%;max-height:130px;border-radius:6px;margin-bottom:6px;"></video>` : ""}
@@ -1409,13 +1376,12 @@
           <h4 style="font-size:15px;font-weight:800;margin:4px 0;">${n.title}</h4>
           <p style="font-size:13px;color:#374151;margin-bottom:8px;">${n.body}</p>
           <div style="display:flex;gap:8px;">
-            <button class="btn-success" onclick="approveReporterNews('${n.id}', '${n.authorId}')">✅ Approve & Add ₹10</button>
-            <button class="btn-danger" onclick="deleteNewsById('${n.id}')">🗑️ Reject</button>
+            <button class="btn-success" onclick="approveReporterNews('${n.id}', '${n.authorId}')">✅ Approve & Publish</button>
+            <button class="btn-danger" onclick="deleteNewsById('${n.id}')">❌ Reject</button>
           </div>
         </div>
       `).join("");
 
-    // Live News Manage: Toggle Top News (JioHotstar Carousel) + Delete
     document.getElementById("liveNewsManageList").innerHTML = liveNews.length === 0
       ? `<p style="color:#64748b;font-size:13px;">పబ్లిష్ అయిన వార్తలు లేవు.</p>`
       : liveNews.map(n => `
@@ -1432,41 +1398,27 @@
         </div>
       `).join("");
 
-    document.getElementById("employeesManageList").innerHTML = allReporters.length === 0
+    document.getElementById("employeesManageList").innerHTML = uniqueReporters.length === 0
       ? `<p style="color:#64748b;font-size:13px;">ఇంకా రిపోర్టర్లు రిజిస్టర్ అవ్వలేదు.</p>`
-      : allReporters.map(r => {
-        const curEarned = (r.approvedCount || 0) * 10;
-        const curPaid = r.paidAmount || 0;
-        const curDue = Math.max(0, curEarned - curPaid);
-        const hist = Array.isArray(r.monthlyHistory) ? r.monthlyHistory : [];
-        const oldDue = hist.reduce((sum, h) => sum + Math.max(0, (h.earned || 0) - (h.paid || 0)), 0);
-        const totalDue = curDue + oldDue;
-
-        return `
-          <div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start;">
-            <img src="${r.photo || 'https://via.placeholder.com/80'}" style="width:54px;height:54px;border-radius:50%;object-fit:cover;flex-shrink:0;">
-            <div style="flex:1;">
-              <h4 style="font-size:14px;font-weight:800;">${r.name} (${r.phone}) ${r.isSecondAdmin ? "🛡️" : ""}</h4>
-              <div style="font-size:12px;color:#475569;">📍 ${r.area} • ${r.email}</div>
-              <div style="font-size:12px;font-weight:800;color:#15803d;margin-top:4px;">
-                🗓️ ఈ నెల (${formatMonthLabel(r.walletMonth || getCurrentMonthKey())}): ${r.approvedCount || 0} వార్తలు = ₹${curEarned} (బాకీ: ₹${curDue})
-              </div>
-              ${hist.length > 0 ? `<div style="font-size:11px;color:#475569;margin-top:2px;">📅 గత నెలల బాకీ: <strong>₹${oldDue}</strong></div>` : ""}
-              <div style="display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;">
-                ${r.status === "pending"
-                  ? `<button class="btn-success" onclick="setReporterStatus('${r.id}','approved')">✅ Approve</button>`
-                  : `<span style="font-size:11px;font-weight:800;color:#16a34a;">✔ Approved</span>`}
-                ${isMain && r.status === "approved"
-                  ? `<button class="btn-warn" onclick="toggleSecondAdmin('${r.id}', ${!r.isSecondAdmin})">${r.isSecondAdmin ? "Remove 2nd Admin" : "🛡️ Make 2nd Admin"}</button>`
-                  : ""}
-                ${isMain && totalDue > 0
-                  ? `<button class="btn-primary" style="width:auto;padding:5px 10px;font-size:11px;" onclick="markAllReporterDuesPaid('${r.id}')">💸 Mark All ₹${totalDue} Paid</button>`
-                  : ""}
-              </div>
+      : uniqueReporters.map(r => `
+        <div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start;">
+          <img src="${r.photo || 'https://via.placeholder.com/80'}" style="width:54px;height:54px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+          <div style="flex:1;">
+            <h4 style="font-size:14px;font-weight:800;">${r.name} (${r.phone}) ${r.isSecondAdmin ? "🛡️" : ""}</h4>
+            <div style="font-size:12px;color:#475569;">📍 ${r.area} • ${r.email}</div>
+            <div style="font-size:12px;font-weight:700;color:#0369a1;margin-top:3px;">📰 పబ్లిష్ చేసిన వార్తలు: ${r.approvedCount || 0}</div>
+            <div style="display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;">
+              ${r.status === "pending"
+                ? `<button class="btn-success" onclick="setReporterStatus('${r.id}','approved')">✅ Approve</button>`
+                : `<span style="font-size:11px;font-weight:800;color:#16a34a;padding:4px 0;">✔ Approved</span>`}
+              <button class="btn-danger" onclick="rejectAndDeleteReporter('${r.id}', '${r.email}', '${r.phone}')">❌ Reject / Remove</button>
+              ${isMain && r.status === "approved"
+                ? `<button class="btn-warn" onclick="toggleSecondAdmin('${r.id}', ${!r.isSecondAdmin})">${r.isSecondAdmin ? "Remove 2nd Admin" : "🛡️ Make 2nd Admin"}</button>`
+                : ""}
             </div>
           </div>
-        `;
-      }).join("");
+        </div>
+      `).join("");
   }
 
   window.switchAdminSub = (sub, btn) => {
@@ -1487,7 +1439,21 @@
 
   window.setReporterStatus = async (repId, status) => {
     await updateDoc(doc(db, "reporters", repId), { status });
-    alert("రిపోర్టర్ అప్రూవ్ అయ్యారు!");
+    alert("✅ రిపోర్టర్ అప్రూవ్ అయ్యారు!");
+  };
+
+  window.rejectAndDeleteReporter = async (repId, email, phone) => {
+    if (!confirm("ఈ రిపోర్టర్ రిక్వెస్ట్‌ను రిజెక్ట్ / తొలగించాలా?")) return;
+    const cleanPhone = (phone || "").replace(/\D/g, "").slice(-10);
+    const matching = allReporters.filter(r =>
+      r.id === repId ||
+      (email && r.email === email) ||
+      (cleanPhone && (r.phone || "").replace(/\D/g, "").slice(-10) === cleanPhone)
+    );
+    for (const m of matching) {
+      await deleteDoc(doc(db, "reporters", m.id));
+    }
+    alert("❌ రిపోర్టర్ రిజెక్ట్ / తొలగించబడ్డారు!");
   };
 
   window.toggleSecondAdmin = async (repId, makeAdmin) => {
@@ -1499,12 +1465,10 @@
     await updateDoc(doc(db, "news", newsId), { status: "approved" });
     if (authorId && authorId !== "admin") {
       try {
-        const rep = allReporters.find(r => r.id === authorId);
-        if (rep) await ensureMonthlyRollover(rep);
         await updateDoc(doc(db, "reporters", authorId), { approvedCount: increment(1) });
       } catch (e) {}
     }
-    alert("✅ వార్త పబ్లిష్ అయింది & రిపోర్టర్ వాలెట్‌లో +₹10 యాడ్ అయింది!");
+    alert("✅ వార్త పబ్లిష్ అయింది!");
   };
 
   window.deleteNewsById = async (newsId) => {
@@ -1521,7 +1485,6 @@
     alert("🗑️ వార్త తొలగించబడింది!");
   };
 
-  // SAVE AD BANNER: Main Admin = Direct Live | 2nd Admin = Sends to Main Admin Approval
   window.saveSiteSettings = async () => {
     const btn = document.getElementById("saveSettingsBtn");
     btn.disabled = true; btn.textContent = "ప్రాసెస్ అవుతోంది...";
@@ -1566,7 +1529,6 @@
     }
   };
 
-  // DELETE AD BANNER: Main Admin = Direct Delete | 2nd Admin = Sends Delete Request to Main Admin
   window.deleteFullAdBanner = async () => {
     if (isSecondAdminUser()) {
       if (!confirm("Ad Banner డిలీట్ చేయడానికి Main Admin అప్రూవల్ రిక్వెస్ట్ పంపాలా?")) return;
@@ -1616,17 +1578,6 @@
   window.rejectSecondAdminAd = async () => {
     await setDoc(doc(db, "settings", "main"), { pendingAdRequest: null }, { merge: true });
     alert("❌ 2nd Admin Ad రిక్వెస్ట్ తిరస్కరించబడింది.");
-  };
-
-  window.markAllReporterDuesPaid = async (repId) => {
-    const rep = allReporters.find(r => r.id === repId);
-    if (!rep) return;
-    const curEarned = (rep.approvedCount || 0) * 10;
-    const updatedHist = (Array.isArray(rep.monthlyHistory) ? rep.monthlyHistory : []).map(h => ({
-      ...h, paid: h.earned || 0
-    }));
-    await updateDoc(doc(db, "reporters", repId), { paidAmount: curEarned, monthlyHistory: updatedHist });
-    alert("💸 ఈ నెల మరియు గత నెలల బాకీలన్నీ సెటిల్ అయినట్లు మార్క్ చేయబడింది!");
   };
 
   function updateBellBadge() {
