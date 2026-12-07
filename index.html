@@ -387,7 +387,7 @@
     </div>
   </div>
 
-  <!-- REPORTER DASHBOARD -->
+  <!-- REPORTER DASHBOARD (Auto-Resets Every Month + Old Months History) -->
   <div id="reporterDashboard" style="display:none;">
     <div class="panel-box">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
@@ -399,13 +399,32 @@
         <button class="btn-danger" onclick="logoutUser()">లాగౌట్</button>
       </div>
 
+      <div style="font-size:12px;font-weight:800;color:#0d47a1;margin-bottom:6px;">
+        🗓️ ఈ నెల సంపాదన (<span id="repCurrentMonthLabel">Current Month</span>) — ప్రతి నెల 1న రీసెట్ అవుతుంది:
+      </div>
       <div class="stat-grid">
-        <div class="stat-box"><strong id="repApprovedCount">0</strong><span>అప్రూవ్ అయిన వార్తలు</span></div>
-        <div class="stat-box" style="background:#f0fdf4;border-color:#bbf7d0;"><strong id="repTotalEarned" style="color:#15803d;">₹0</strong><span>మొత్తం సంపాదన (₹50/వార్త)</span></div>
+        <div class="stat-box"><strong id="repApprovedCount">0</strong><span>ఈ నెల వార్తలు</span></div>
+        <div class="stat-box" style="background:#f0fdf4;border-color:#bbf7d0;"><strong id="repTotalEarned" style="color:#15803d;">₹0</strong><span>ఈ నెల మొత్తం (₹10/వార్త)</span></div>
       </div>
-      <div style="font-size:12px;background:#fefce8;border:1px solid #fef08a;padding:8px;border-radius:8px;color:#854d0e;font-weight:700;">
-        💰 చెల్లించినవి (Paid): <span id="repPaidAmount">₹0</span> | పెండింగ్ బ్యాలెన్స్: <span id="repPendingAmount">₹0</span>
+      <div style="font-size:12px;background:#fefce8;border:1px solid #fef08a;padding:8px;border-radius:8px;color:#854d0e;font-weight:700;margin-bottom:10px;">
+        💰 ఈ నెల చెల్లించినవి: <span id="repPaidAmount">₹0</span> | ఈ నెల బాకీ: <span id="repPendingAmount">₹0</span>
       </div>
+
+      <!-- OLD MONTHS HISTORY FOR EMPLOYEE -->
+      <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin-bottom:8px;">
+        <summary style="font-size:13px;font-weight:800;color:#072b6b;cursor:pointer;">📅 గత నెలల వాలెట్ హిస్టరీ (Old Months History)</summary>
+        <div id="repOldMonthsList" style="margin-top:8px;font-size:12px;"></div>
+      </details>
+
+      <!-- CHANGE PASSWORD FOR REPORTERS & 2ND ADMINS -->
+      <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;">
+        <summary style="font-size:13px;font-weight:800;color:#072b6b;cursor:pointer;">🔑 పాస్‌వర్డ్ మార్చండి (Change Password)</summary>
+        <div style="margin-top:8px;">
+          <div class="input-grp"><label>ప్రస్తుత పాస్‌వర్డ్ (Old Password)</label><input type="password" id="repOldPass" placeholder="••••••••"></div>
+          <div class="input-grp"><label>కొత్త పాస్‌వర్డ్ (New Password)</label><input type="password" id="repNewPass" placeholder="కనీసం 6 అక్షరాలు"></div>
+          <button class="btn-primary" style="padding:8px;font-size:13px;" onclick="changeReporterPassword()">కొత్త పాస్‌వర్డ్ సేవ్ చేయండి</button>
+        </div>
+      </details>
     </div>
 
     <div class="panel-box" id="reporterPostBox" style="display:none;">
@@ -460,8 +479,9 @@
       <button class="scope-pill active" onclick="switchAdminSub('post', this)">➕ డైరెక్ట్ న్యూస్ / వీడియో</button>
       <button class="scope-pill" onclick="switchAdminSub('newsApp', this)">📰 న్యూస్ అప్రూవల్స్ (<span id="pendNewsCnt">0</span>)</button>
       <button class="scope-pill" onclick="switchAdminSub('manageNews', this)">🗑️ లైవ్ న్యూస్ డిలీట్ (<span id="liveNewsCnt">0</span>)</button>
-      <button class="scope-pill" onclick="switchAdminSub('empApp', this)">👥 రిపోర్టర్స్ & 2nd Admin (<span id="pendEmpCnt">0</span>)</button>
+      <button class="scope-pill" onclick="switchAdminSub('empApp', this)">👥 రిపోర్టర్స్ వాలెట్ & 2nd Admin (<span id="pendEmpCnt">0</span>)</button>
       <button class="scope-pill" id="admSettingsTabBtn" onclick="switchAdminSub('settings', this)">📢 బ్రేకింగ్ & యాడ్స్</button>
+      <button class="scope-pill" id="admPassTabBtn" onclick="switchAdminSub('adminPass', this)">🔐 అడ్మిన్ పాస్‌వర్డ్</button>
     </div>
 
     <!-- SUB 1: DIRECT POST -->
@@ -501,7 +521,7 @@
 
     <!-- SUB 2: PENDING NEWS APPROVALS -->
     <div id="admSubNews" class="panel-box" style="display:none;">
-      <h3>📰 రిపోర్టర్లు పంపిన వార్తలు (Approve చేస్తే +₹50 యాడ్ అవుతుంది)</h3>
+      <h3>📰 రిపోర్టర్లు పంపిన వార్తలు (Approve చేస్తే +₹10 యాడ్ అవుతుంది)</h3>
       <div id="pendingNewsList"></div>
     </div>
 
@@ -511,9 +531,9 @@
       <div id="liveNewsManageList"></div>
     </div>
 
-    <!-- SUB 3: REPORTERS, ₹50 WALLET & 2ND ADMIN PROMOTION -->
+    <!-- SUB 3: REPORTERS MONTHLY WALLET & 2ND ADMIN PROMOTION -->
     <div id="admSubEmp" class="panel-box" style="display:none;">
-      <h3>👥 రిపోర్టర్లు, ₹50 సంపాదన & 2nd Admin కంట్రోల్</h3>
+      <h3>👥 రిపోర్టర్లు, నెలవారీ వాలెట్ (₹10/వార్త) & 2nd Admin</h3>
       <div id="employeesManageList"></div>
     </div>
 
@@ -525,10 +545,19 @@
       <div class="input-grp"><label>Ad Banner Subtitle / Contact</label><input type="text" id="setAdSub"></div>
       <div class="input-grp"><label>Ad Banner Photo అప్‌లోడ్ (Gallery)</label><input type="file" id="setAdImgFile" accept="image/*"></div>
       <div class="input-grp"><label>లేదా Ad Banner Video అప్‌లోడ్ (Gallery MP4 — Max 750KB)</label><input type="file" id="setAdVidFile" accept="video/*"></div>
-      <div style="display:flex;gap:8px;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn-primary" style="flex:1;" id="saveSettingsBtn" onclick="saveSiteSettings()">యాడ్ & సెట్టింగ్స్ సేవ్ చేయండి</button>
-        <button class="btn-danger" onclick="clearAdMedia()">Ad Media తొలగించు</button>
+        <button class="btn-danger" onclick="deleteFullAdBanner()">🗑️ పూర్తి Ad డిలీట్ చేయండి</button>
       </div>
+    </div>
+
+    <!-- SUB 5: MAIN ADMIN PASSWORD CHANGE -->
+    <div id="admSubPass" class="panel-box" style="display:none;">
+      <h3>🔐 Main Admin పాస్‌వర్డ్ మార్చండి</h3>
+      <p style="font-size:12px;color:#475569;margin-bottom:10px;">అడ్మిన్ ఈమెయిల్: <strong>Admin@prajaanews.com</strong></p>
+      <div class="input-grp"><label>ప్రస్తుత అడ్మిన్ పాస్‌వర్డ్ (Old Password)</label><input type="password" id="admOldPass" placeholder="••••••••"></div>
+      <div class="input-grp"><label>కొత్త అడ్మిన్ పాస్‌వర్డ్ (New Password)</label><input type="password" id="admNewPass" placeholder="కనీసం 6 అక్షరాలు"></div>
+      <button class="btn-primary" onclick="changeMainAdminPassword()">అడ్మిన్ పాస్‌వర్డ్ అప్‌డేట్ చేయండి</button>
     </div>
   </div>
 
@@ -541,7 +570,7 @@
   <button class="nav-item" id="navMore" onclick="switchTab('more')"><span class="ico">•••</span>More</button>
 </nav>
 
-<!-- FULL SCREEN ARTICLE READER + BRANDED DOWNLOAD + ADMIN DELETE -->
+<!-- FULL SCREEN ARTICLE READER + FULL NEWS DOWNLOAD + ADMIN DELETE -->
 <div id="readerModal">
   <div class="reader-bar">
     <button onclick="closeReader()" style="background:none;border:none;color:#fff;font-size:14px;font-weight:800;cursor:pointer;">← వెనక్కి</button>
@@ -613,7 +642,7 @@
   const db = getFirestore(app);
 
   const ADMIN_EMAIL = "Admin@prajaanews.com";
-  const ADMIN_PASS = "success@9502";
+  let currentAdminPass = "success@9502";
 
   let allNews = [];
   let allReporters = [];
@@ -626,6 +655,47 @@
   let readerFontSize = 17;
 
   setTimeout(() => { document.getElementById("splashScreen").classList.add("hide"); }, 1800);
+
+  // CURRENT MONTH KEY HELPER (e.g., "2026-12")
+  function getCurrentMonthKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  }
+
+  function formatMonthLabel(key) {
+    if (!key) return "";
+    const [y, m] = key.split("-");
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return `${months[parseInt(m, 10) - 1] || m} ${y}`;
+  }
+
+  // AUTO-ROLLOVER REPORTER WALLET ON NEW MONTH (1st of every month after 30/31)
+  async function ensureMonthlyRollover(rep) {
+    const curKey = getCurrentMonthKey();
+    const repMonth = rep.walletMonth || curKey;
+    if (repMonth !== curKey) {
+      const oldCount = rep.approvedCount || 0;
+      const oldEarned = oldCount * 10;
+      const oldPaid = rep.paidAmount || 0;
+      const history = Array.isArray(rep.monthlyHistory) ? [...rep.monthlyHistory] : [];
+      if (oldCount > 0 || oldEarned > 0) {
+        history.unshift({
+          month: repMonth,
+          count: oldCount,
+          earned: oldEarned,
+          paid: oldPaid
+        });
+      }
+      await updateDoc(doc(db, "reporters", rep.id), {
+        walletMonth: curKey,
+        approvedCount: 0,
+        paidAmount: 0,
+        monthlyHistory: history
+      });
+    } else if (!rep.walletMonth) {
+      await updateDoc(doc(db, "reporters", rep.id), { walletMonth: curKey });
+    }
+  }
 
   function isAnyAdmin() {
     return currentUser && (currentUser.role === "admin" || (currentUser.role === "reporter" && currentUser.isSecondAdmin === true));
@@ -676,28 +746,32 @@
   onSnapshot(doc(db, "settings", "main"), (snap) => {
     if (snap.exists()) {
       siteSettings = snap.data();
+      if (siteSettings.adminPassword) currentAdminPass = siteSettings.adminPassword;
       if (siteSettings.breaking) {
         document.getElementById("breakingTickerText").textContent = siteSettings.breaking;
         document.getElementById("setBreakingInput").value = siteSettings.breaking;
       }
-      if (siteSettings.adTitle) {
-        document.getElementById("adTitle").textContent = siteSettings.adTitle;
-        document.getElementById("setAdTitle").value = siteSettings.adTitle;
-      }
-      if (siteSettings.adSub) {
-        document.getElementById("adSub").textContent = siteSettings.adSub;
-        document.getElementById("setAdSub").value = siteSettings.adSub;
-      }
-      const adImg = document.getElementById("adBannerImg");
-      const adVid = document.getElementById("adBannerVid");
-      if (siteSettings.adVideo) {
-        adVid.src = siteSettings.adVideo; adVid.style.display = "block";
-        adImg.style.display = "none";
-      } else if (siteSettings.adImage) {
-        adImg.src = siteSettings.adImage; adImg.style.display = "block";
-        adVid.style.display = "none";
+      const adBox = document.getElementById("adBannerBox");
+      if (siteSettings.adDeleted) {
+        adBox.style.display = "none";
       } else {
-        adImg.style.display = "none"; adVid.style.display = "none";
+        adBox.style.display = "block";
+        document.getElementById("adTitle").textContent = siteSettings.adTitle || "Advertisement — Your Ad Here";
+        document.getElementById("adSub").textContent = siteSettings.adSub || "మీ వ్యాపార ప్రకటనల కోసం ప్రజా న్యూస్ నెట్‌వర్క్‌ను సంప్రదించండి";
+        document.getElementById("setAdTitle").value = siteSettings.adTitle || "";
+        document.getElementById("setAdSub").value = siteSettings.adSub || "";
+
+        const adImg = document.getElementById("adBannerImg");
+        const adVid = document.getElementById("adBannerVid");
+        if (siteSettings.adVideo) {
+          adVid.src = siteSettings.adVideo; adVid.style.display = "block";
+          adImg.style.display = "none";
+        } else if (siteSettings.adImage) {
+          adImg.src = siteSettings.adImage; adImg.style.display = "block";
+          adVid.style.display = "none";
+        } else {
+          adImg.style.display = "none"; adVid.style.display = "none";
+        }
       }
     }
   });
@@ -712,6 +786,9 @@
 
   onSnapshot(query(collection(db, "reporters"), orderBy("createdAtMs", "desc")), (snapshot) => {
     allReporters = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    // Trigger automatic month rollover check for every reporter
+    allReporters.forEach(r => ensureMonthlyRollover(r));
+
     if (currentUser && currentUser.role === "reporter") {
       const fresh = allReporters.find(r => r.email === currentUser.email);
       if (fresh) {
@@ -875,11 +952,13 @@
       document.getElementById("adminPanelSubTitle").textContent = "Approve, Publish & Delete News";
       document.getElementById("mainAdminLogoutBtn").style.display = "none";
       document.getElementById("admSettingsTabBtn").style.display = "none";
+      document.getElementById("admPassTabBtn").style.display = "none";
     } else if (isMainAdmin) {
       document.getElementById("adminPanelHeaderTitle").textContent = "⚡ Main Admin Control Panel";
       document.getElementById("adminPanelSubTitle").textContent = "Prajaa News Network — Full Control";
       document.getElementById("mainAdminLogoutBtn").style.display = "inline-block";
       document.getElementById("admSettingsTabBtn").style.display = "inline-block";
+      document.getElementById("admPassTabBtn").style.display = "inline-block";
     }
 
     if (isReporter) renderReporterDashboard();
@@ -910,7 +989,10 @@
     const photoData = await compressImage(photoFile, 360, 0.7);
     const newRep = {
       name, phone, email, password, area, photo: photoData,
-      status: "pending", isSecondAdmin: false, approvedCount: 0, paidAmount: 0, createdAtMs: Date.now()
+      status: "pending", isSecondAdmin: false,
+      walletMonth: getCurrentMonthKey(),
+      approvedCount: 0, paidAmount: 0, monthlyHistory: [],
+      createdAtMs: Date.now()
     };
     const docRef = await addDoc(collection(db, "reporters"), newRep);
     currentUser = { id: docRef.id, ...newRep, role: "reporter" };
@@ -922,7 +1004,7 @@
   window.handleLogin = () => {
     const email = document.getElementById("loginEmail").value.trim();
     const pass = document.getElementById("loginPass").value.trim();
-    if (email.toLowerCase() === ADMIN_EMAIL.toLowerCase() && pass === ADMIN_PASS) {
+    if (email.toLowerCase() === ADMIN_EMAIL.toLowerCase() && pass === currentAdminPass) {
       currentUser = { role: "admin", email: ADMIN_EMAIL, name: "Main Admin" };
       localStorage.setItem("prajaa_user", JSON.stringify(currentUser));
       syncAuthUI();
@@ -941,6 +1023,32 @@
     syncAuthUI();
   };
 
+  window.changeReporterPassword = async () => {
+    if (!currentUser || currentUser.role !== "reporter") return;
+    const oldP = document.getElementById("repOldPass").value.trim();
+    const newP = document.getElementById("repNewPass").value.trim();
+    if (oldP !== currentUser.password) return alert("పాత పాస్‌వర్డ్ తప్పుగా ఉంది!");
+    if (newP.length < 6) return alert("కొత్త పాస్‌వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి.");
+    await updateDoc(doc(db, "reporters", currentUser.id), { password: newP });
+    currentUser.password = newP;
+    localStorage.setItem("prajaa_user", JSON.stringify(currentUser));
+    document.getElementById("repOldPass").value = "";
+    document.getElementById("repNewPass").value = "";
+    alert("✅ మీ పాస్‌వర్డ్ విజయవంతంగా మార్చబడింది!");
+  };
+
+  window.changeMainAdminPassword = async () => {
+    const oldP = document.getElementById("admOldPass").value.trim();
+    const newP = document.getElementById("admNewPass").value.trim();
+    if (oldP !== currentAdminPass) return alert("ప్రస్తుత అడ్మిన్ పాస్‌వర్డ్ తప్పు!");
+    if (newP.length < 6) return alert("కొత్త పాస్‌వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి.");
+    await setDoc(doc(db, "settings", "main"), { adminPassword: newP }, { merge: true });
+    currentAdminPass = newP;
+    document.getElementById("admOldPass").value = "";
+    document.getElementById("admNewPass").value = "";
+    alert("✅ Main Admin పాస్‌వర్డ్ అప్‌డేట్ అయింది!");
+  };
+
   function renderReporterDashboard() {
     if (!currentUser || currentUser.role !== "reporter") return;
     document.getElementById("repAvatar").src = currentUser.photo || "https://via.placeholder.com/100";
@@ -951,13 +1059,33 @@
       : `<span style="color:#d97706;">⏳ Admin Approval Pending</span>`;
     document.getElementById("reporterPostBox").style.display = isApp ? "block" : "none";
 
+    // Current Month Stats
+    const curMonth = currentUser.walletMonth || getCurrentMonthKey();
+    document.getElementById("repCurrentMonthLabel").textContent = formatMonthLabel(curMonth);
     const count = currentUser.approvedCount || 0;
-    const total = count * 50;
+    const total = count * 10;
     const paid = currentUser.paidAmount || 0;
     document.getElementById("repApprovedCount").textContent = count;
     document.getElementById("repTotalEarned").textContent = "₹" + total;
     document.getElementById("repPaidAmount").textContent = "₹" + paid;
     document.getElementById("repPendingAmount").textContent = "₹" + Math.max(0, total - paid);
+
+    // Old Months History Render
+    const hist = Array.isArray(currentUser.monthlyHistory) ? currentUser.monthlyHistory : [];
+    const histBox = document.getElementById("repOldMonthsList");
+    if (hist.length === 0) {
+      histBox.innerHTML = `<p style="color:#64748b;">పాత నెలల రికార్డులు ఇంకా లేవు. ప్రతి నెల చివరి తర్వాత గత నెల సంపాదన ఇక్కడ సేవ్ అవుతుంది.</p>`;
+    } else {
+      histBox.innerHTML = hist.map(h => {
+        const due = Math.max(0, (h.earned || 0) - (h.paid || 0));
+        return `
+          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e2e8f0;">
+            <span><strong>${formatMonthLabel(h.month)}</strong> (${h.count} వార్తలు)</span>
+            <span>మొత్తం: ₹${h.earned} • ${due === 0 ? '<span style="color:#16a34a;font-weight:800;">Paid ✔</span>' : `<span style="color:#dc2626;font-weight:800;">Due ₹${due}</span>`}</span>
+          </div>
+        `;
+      }).join("");
+    }
   }
 
   window.submitNews = async (isAdmin) => {
@@ -995,7 +1123,7 @@
 
       alert(isAdmin
         ? "✅ వార్త / వీడియో లైవ్‌లో పబ్లిష్ అయింది!"
-        : "✅ మీ వార్త Admin Approval కోసం పంపబడింది! అప్రూవ్ అయిన వెంటనే మీ వాలెట్‌లో ₹50 యాడ్ అవుతుంది.");
+        : "✅ మీ వార్త Admin Approval కోసం పంపబడింది! అప్రూవ్ అయిన వెంటనే ఈ నెల వాలెట్‌లో ₹10 యాడ్ అవుతుంది.");
     } catch (err) {
       alert("ఎర్రర్: " + err.message);
     } finally {
@@ -1022,7 +1150,6 @@
       alertBox.style.display = "none";
     }
 
-    // Pending News List
     document.getElementById("pendingNewsList").innerHTML = pendNews.length === 0
       ? `<p style="color:#64748b;font-size:13px;">పెండింగ్ వార్తలు లేవు.</p>`
       : pendNews.map(n => `
@@ -1033,13 +1160,12 @@
           <h4 style="font-size:15px;font-weight:800;margin:4px 0;">${n.title}</h4>
           <p style="font-size:13px;color:#374151;margin-bottom:8px;">${n.body}</p>
           <div style="display:flex;gap:8px;">
-            <button class="btn-success" onclick="approveReporterNews('${n.id}', '${n.authorId}')">✅ Approve & Add ₹50</button>
+            <button class="btn-success" onclick="approveReporterNews('${n.id}', '${n.authorId}')">✅ Approve & Add ₹10</button>
             <button class="btn-danger" onclick="deleteNewsById('${n.id}')">🗑️ Reject / Delete</button>
           </div>
         </div>
       `).join("");
 
-    // Live Published News Delete List
     document.getElementById("liveNewsManageList").innerHTML = liveNews.length === 0
       ? `<p style="color:#64748b;font-size:13px;">పబ్లిష్ అయిన వార్తలు లేవు.</p>`
       : liveNews.map(n => `
@@ -1054,29 +1180,36 @@
         </div>
       `).join("");
 
-    // Reporters List
+    // Admins see Current Month + Old Months Wallet for every Reporter
     document.getElementById("employeesManageList").innerHTML = allReporters.length === 0
       ? `<p style="color:#64748b;font-size:13px;">ఇంకా రిపోర్టర్లు రిజిస్టర్ అవ్వలేదు.</p>`
       : allReporters.map(r => {
-        const earned = (r.approvedCount || 0) * 50;
-        const paid = r.paidAmount || 0;
-        const due = Math.max(0, earned - paid);
+        const curEarned = (r.approvedCount || 0) * 10;
+        const curPaid = r.paidAmount || 0;
+        const curDue = Math.max(0, curEarned - curPaid);
+        const hist = Array.isArray(r.monthlyHistory) ? r.monthlyHistory : [];
+        const oldDue = hist.reduce((sum, h) => sum + Math.max(0, (h.earned || 0) - (h.paid || 0)), 0);
+        const totalDue = curDue + oldDue;
+
         return `
-          <div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:10px;display:flex;gap:10px;align-items:center;">
-            <img src="${r.photo || 'https://via.placeholder.com/80'}" style="width:54px;height:54px;border-radius:50%;object-fit:cover;">
+          <div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start;">
+            <img src="${r.photo || 'https://via.placeholder.com/80'}" style="width:54px;height:54px;border-radius:50%;object-fit:cover;flex-shrink:0;">
             <div style="flex:1;">
               <h4 style="font-size:14px;font-weight:800;">${r.name} (${r.phone}) ${r.isSecondAdmin ? "🛡️" : ""}</h4>
               <div style="font-size:12px;color:#475569;">📍 ${r.area} • ${r.email}</div>
-              <div style="font-size:12px;font-weight:800;color:#15803d;margin-top:3px;">వార్తలు: ${r.approvedCount || 0} | మొత్తం: ₹${earned} | బాకీ: ₹${due}</div>
-              <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
+              <div style="font-size:12px;font-weight:800;color:#15803d;margin-top:4px;">
+                🗓️ ఈ నెల (${formatMonthLabel(r.walletMonth || getCurrentMonthKey())}): ${r.approvedCount || 0} వార్తలు = ₹${curEarned} (బాకీ: ₹${curDue})
+              </div>
+              ${hist.length > 0 ? `<div style="font-size:11px;color:#475569;margin-top:2px;">📅 గత నెలల బాకీ (Old Months Due): <strong>₹${oldDue}</strong></div>` : ""}
+              <div style="display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;">
                 ${r.status === "pending"
                   ? `<button class="btn-success" onclick="setReporterStatus('${r.id}','approved')">✅ Approve</button>`
                   : `<span style="font-size:11px;font-weight:800;color:#16a34a;">✔ Approved</span>`}
                 ${isMainAdmin && r.status === "approved"
                   ? `<button class="btn-warn" onclick="toggleSecondAdmin('${r.id}', ${!r.isSecondAdmin})">${r.isSecondAdmin ? "Remove 2nd Admin" : "🛡️ Make 2nd Admin"}</button>`
                   : ""}
-                ${isMainAdmin && due > 0
-                  ? `<button class="btn-primary" style="width:auto;padding:5px 10px;font-size:11px;" onclick="markReporterPaid('${r.id}', ${earned})">💸 Mark ₹${due} Paid</button>`
+                ${isMainAdmin && totalDue > 0
+                  ? `<button class="btn-primary" style="width:auto;padding:5px 10px;font-size:11px;" onclick="markAllReporterDuesPaid('${r.id}')">💸 Mark All ₹${totalDue} Paid</button>`
                   : ""}
               </div>
             </div>
@@ -1093,6 +1226,7 @@
     document.getElementById("admSubManageNews").style.display = sub === "manageNews" ? "block" : "none";
     document.getElementById("admSubEmp").style.display = sub === "empApp" ? "block" : "none";
     document.getElementById("admSubSettings").style.display = sub === "settings" ? "block" : "none";
+    document.getElementById("admSubPass").style.display = sub === "adminPass" ? "block" : "none";
   };
 
   window.setReporterStatus = async (repId, status) => {
@@ -1108,9 +1242,13 @@
   window.approveReporterNews = async (newsId, authorId) => {
     await updateDoc(doc(db, "news", newsId), { status: "approved" });
     if (authorId && authorId !== "admin") {
-      try { await updateDoc(doc(db, "reporters", authorId), { approvedCount: increment(1) }); } catch (e) {}
+      try {
+        const rep = allReporters.find(r => r.id === authorId);
+        if (rep) await ensureMonthlyRollover(rep);
+        await updateDoc(doc(db, "reporters", authorId), { approvedCount: increment(1) });
+      } catch (e) {}
     }
-    alert("✅ వార్త పబ్లిష్ అయింది & రిపోర్టర్ వాలెట్‌లో +₹50 యాడ్ అయింది!");
+    alert("✅ వార్త పబ్లిష్ అయింది & రిపోర్టర్ వాలెట్‌లో +₹10 యాడ్ అయింది!");
   };
 
   window.deleteNewsById = async (newsId) => {
@@ -1136,7 +1274,8 @@
       const payload = {
         breaking: document.getElementById("setBreakingInput").value.trim(),
         adTitle: document.getElementById("setAdTitle").value.trim(),
-        adSub: document.getElementById("setAdSub").value.trim()
+        adSub: document.getElementById("setAdSub").value.trim(),
+        adDeleted: false
       };
       if (imgFile) {
         payload.adImage = await compressImage(imgFile, 720, 0.75);
@@ -1157,14 +1296,30 @@
     }
   };
 
-  window.clearAdMedia = async () => {
-    await setDoc(doc(db, "settings", "main"), { adImage: "", adVideo: "" }, { merge: true });
-    alert("Ad Photo/Video తొలగించబడింది.");
+  window.deleteFullAdBanner = async () => {
+    if (!confirm("హోమ్ పేజీలో ఉన్న పూర్తి Ad Banner ను తొలగించాలా?")) return;
+    await setDoc(doc(db, "settings", "main"), {
+      adTitle: "", adSub: "", adImage: "", adVideo: "", adDeleted: true
+    }, { merge: true });
+    document.getElementById("setAdTitle").value = "";
+    document.getElementById("setAdSub").value = "";
+    alert("🗑️ పూర్తి Ad Banner తొలగించబడింది!");
   };
 
-  window.markReporterPaid = async (repId, totalEarned) => {
-    await updateDoc(doc(db, "reporters", repId), { paidAmount: totalEarned });
-    alert("💸 పేమెంట్ సెటిల్ అయినట్లు మార్క్ చేయబడింది!");
+  // MARK CURRENT MONTH + OLD MONTHS DUES PAID
+  window.markAllReporterDuesPaid = async (repId) => {
+    const rep = allReporters.find(r => r.id === repId);
+    if (!rep) return;
+    const curEarned = (rep.approvedCount || 0) * 10;
+    const updatedHist = (Array.isArray(rep.monthlyHistory) ? rep.monthlyHistory : []).map(h => ({
+      ...h,
+      paid: h.earned || 0
+    }));
+    await updateDoc(doc(db, "reporters", repId), {
+      paidAmount: curEarned,
+      monthlyHistory: updatedHist
+    });
+    alert("💸 ఈ నెల మరియు గత నెలల బాకీలన్నీ సెటిల్ అయినట్లు మార్క్ చేయబడింది!");
   };
 
   function updateBellBadge() {
@@ -1228,21 +1383,61 @@
     document.getElementById("readerText").style.fontSize = readerFontSize + "px";
   };
 
+  function getWrappedLines(ctx, text, maxW) {
+    const paragraphs = (text || "").split(/\n+/);
+    const lines = [];
+    for (const p of paragraphs) {
+      const words = p.trim().split(/\s+/);
+      let line = "";
+      for (let i = 0; i < words.length; i++) {
+        const test = line + words[i] + " ";
+        if (ctx.measureText(test).width > maxW && i > 0) {
+          lines.push(line.trim());
+          line = words[i] + " ";
+        } else {
+          line = test;
+        }
+      }
+      if (line.trim()) lines.push(line.trim());
+      lines.push("");
+    }
+    if (lines[lines.length - 1] === "") lines.pop();
+    return lines;
+  }
+
   window.downloadBrandedNewsCard = async () => {
     if (!activeArticle) return;
+    const W = 800;
+    const measureCanvas = document.createElement("canvas");
+    const mCtx = measureCanvas.getContext("2d");
+
+    mCtx.font = "bold 30px 'Noto Sans Telugu', sans-serif";
+    const titleLines = getWrappedLines(mCtx, activeArticle.title, W - 68);
+
+    mCtx.font = "23px 'Noto Sans Telugu', sans-serif";
+    const bodyLines = getWrappedLines(mCtx, activeArticle.body, W - 68);
+
+    const headerH = 115;
+    const imgH = activeArticle.image ? 410 : 0;
+    const locH = 54;
+    const titleH = titleLines.length * 42 + 16;
+    const bodyH = bodyLines.length * 34 + 30;
+    const footerH = 74;
+    const totalH = Math.max(820, headerH + imgH + locH + titleH + bodyH + footerH + 20);
+
     const canvas = document.createElement("canvas");
-    const W = 800, H = 960;
-    canvas.width = W; canvas.height = H;
+    canvas.width = W;
+    canvas.height = totalH;
     const ctx = canvas.getContext("2d");
 
     ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, W, H);
+    ctx.fillRect(0, 0, W, totalH);
 
     const grad = ctx.createLinearGradient(0, 0, W, 0);
     grad.addColorStop(0, "#072b6b");
     grad.addColorStop(1, "#1565c0");
     ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, 115);
+    ctx.fillRect(0, 0, W, headerH);
 
     const logoEl = document.getElementById("headerLogoImg");
     ctx.fillStyle = "#ffffff";
@@ -1263,61 +1458,50 @@
     ctx.font = "bold 20px 'Noto Sans Telugu', sans-serif";
     ctx.fillText("నిజం.. మా లక్ష్యం..", 125, 90);
 
-    let yCursor = 135;
+    let y = headerH + 20;
+
     if (activeArticle.image) {
       await new Promise((res) => {
         const im = new Image();
         im.crossOrigin = "anonymous";
-        im.onload = () => { ctx.drawImage(im, 30, yCursor, W - 60, 390); res(); };
+        im.onload = () => { ctx.drawImage(im, 30, y, W - 60, 385); res(); };
         im.onerror = res;
         im.src = activeArticle.image;
       });
-      yCursor += 415;
+      y += imgH;
     }
 
     ctx.fillStyle = "#d32f2f";
-    ctx.font = "bold 22px 'Noto Sans Telugu', sans-serif";
-    ctx.fillText(`📍 ${activeArticle.location || activeArticle.category}`, 34, yCursor + 18);
-    yCursor += 52;
+    ctx.font = "bold 21px 'Noto Sans Telugu', sans-serif";
+    ctx.fillText(`📍 ${activeArticle.location || activeArticle.category}  •  ✍️ ${activeArticle.authorName || 'Prajaa Desk'}`, 34, y + 18);
+    y += locH;
 
     ctx.fillStyle = "#0f172a";
-    ctx.font = "bold 32px 'Noto Sans Telugu', sans-serif";
-    yCursor = wrapCanvasText(ctx, activeArticle.title, 34, yCursor, W - 68, 44, 3) + 18;
+    ctx.font = "bold 30px 'Noto Sans Telugu', sans-serif";
+    for (const line of titleLines) {
+      if (line) ctx.fillText(line, 34, y);
+      y += 42;
+    }
+    y += 14;
 
-    ctx.fillStyle = "#334155";
-    ctx.font = "24px 'Noto Sans Telugu', sans-serif";
-    wrapCanvasText(ctx, activeArticle.body, 34, yCursor, W - 68, 34, 5);
+    ctx.fillStyle = "#1f2937";
+    ctx.font = "23px 'Noto Sans Telugu', sans-serif";
+    for (const line of bodyLines) {
+      if (line) ctx.fillText(line, 34, y);
+      y += line === "" ? 18 : 34;
+    }
 
     ctx.fillStyle = "#072b6b";
-    ctx.fillRect(0, H - 72, W, 72);
+    ctx.fillRect(0, totalH - footerH, W, footerH);
     ctx.fillStyle = "#ffeb3b";
     ctx.font = "bold 22px 'Noto Sans Telugu', sans-serif";
-    ctx.fillText("ప్రజా న్యూస్ నెట్‌వర్క్ — PRAJAA NEWS NETWORK APP", 34, H - 28);
+    ctx.fillText("ప్రజా న్యూస్ నెట్‌వర్క్ — PRAJAA NEWS NETWORK APP", 34, totalH - 28);
 
     const link = document.createElement("a");
     link.download = `PrajaaNews_${Date.now()}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
   };
-
-  function wrapCanvasText(ctx, text, x, y, maxW, lineH, maxLines) {
-    const words = (text || "").split(/\s+/);
-    let line = "", count = 0;
-    for (let i = 0; i < words.length; i++) {
-      const test = line + words[i] + " ";
-      if (ctx.measureText(test).width > maxW && i > 0) {
-        ctx.fillText(line, x, y);
-        line = words[i] + " ";
-        y += lineH;
-        count++;
-        if (count >= maxLines) return y;
-      } else {
-        line = test;
-      }
-    }
-    if (count < maxLines) ctx.fillText(line, x, y);
-    return y + lineH;
-  }
 
   window.shareCurrentArticle = () => {
     if (!activeArticle) return;
