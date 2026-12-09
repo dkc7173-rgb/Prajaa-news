@@ -10,6 +10,7 @@
     --royal-dark: #072b6b;
     --royal-blue: #0d47a1;
     --royal-light: #1976d2;
+    --header-yellow: #ffee00;
     --breaking-red: #d32f2f;
     --gold: #ffeb3b;
     --bg: #f1f4f9;
@@ -29,75 +30,82 @@
   /* ANIMATED SPLASH SCREEN */
   #splashScreen {
     position: fixed; inset: 0; z-index: 9999;
-    background: linear-gradient(160deg, #051d47 0%, #0d47a1 55%, #1565c0 100%);
+    background: linear-gradient(160deg, #ffd600 0%, #ffee00 60%, #fff176 100%);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    color: #fff; text-align: center; padding: 24px;
+    color: #072b6b; text-align: center; padding: 24px;
     transition: opacity 0.6s ease, visibility 0.6s ease;
   }
   #splashScreen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
   .splash-logo {
-    width: 124px; height: 124px; border-radius: 22px;
-    background: #fff; border: 4px solid #ffeb3b; overflow: hidden; padding: 4px;
+    width: 120px; height: 120px; border-radius: 22px;
+    background: #fff; border: 4px solid #0d47a1; overflow: hidden; padding: 4px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    box-shadow: 0 0 0 12px rgba(255,235,59,0.16), 0 14px 35px rgba(0,0,0,0.4);
+    box-shadow: 0 12px 30px rgba(7,43,107,0.28);
     animation: pulseLogo 1.4s ease-in-out infinite alternate;
   }
   .splash-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 16px; }
   @keyframes pulseLogo { from { transform: scale(0.95); } to { transform: scale(1.04); } }
-  .splash-flame { font-size: 38px; line-height: 1; }
-  .splash-mini { font-family: 'Poppins', sans-serif; font-size: 10px; font-weight: 800; color: #b71c1c; letter-spacing: 0.5px; margin-top: 2px; }
-  .splash-title { font-size: 28px; font-weight: 900; margin-top: 18px; letter-spacing: 0.4px; text-shadow: 0 3px 10px rgba(0,0,0,0.35); }
-  .splash-tag { color: #ffeb3b; font-size: 16px; font-weight: 700; margin-top: 6px; }
-  .splash-bar { width: 140px; height: 4px; background: rgba(255,255,255,0.25); border-radius: 99px; overflow: hidden; margin-top: 24px; }
-  .splash-bar span { display: block; height: 100%; width: 45%; background: #ffeb3b; border-radius: 99px; animation: loadSlide 1.2s infinite ease-in-out; }
+  .splash-banner-img {
+    width: 90%; max-width: 340px; margin-top: 16px; border-radius: 10px;
+  }
+  .splash-bar { width: 140px; height: 4px; background: rgba(13,71,161,0.22); border-radius: 99px; overflow: hidden; margin-top: 20px; }
+  .splash-bar span { display: block; height: 100%; width: 45%; background: #0d47a1; border-radius: 99px; animation: loadSlide 1.2s infinite ease-in-out; }
   @keyframes loadSlide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
 
-  /* HEADER */
+  /* YELLOW HEADER WITH LOGO + MASTHEAD BANNER IMAGE */
   header {
     position: sticky; top: 0; z-index: 100;
-    background: linear-gradient(135deg, var(--royal-dark) 0%, var(--royal-blue) 60%, var(--royal-light) 100%);
-    color: #fff; padding: 10px 12px 8px;
-    box-shadow: 0 3px 12px rgba(7,43,107,0.28);
+    background: var(--header-yellow);
+    color: #072b6b; padding: 7px 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.16);
+    border-bottom: 2px solid #eab308;
   }
-  .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .brand-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .header-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .brand-wrap {
+    display: flex; align-items: center; gap: 6px; cursor: pointer;
+    flex: 1; min-width: 0;
+  }
   .brand-circle {
-    width: 52px; height: 52px; border-radius: 12px; background: #fff;
-    border: 2px solid #ff5252; flex-shrink: 0; overflow: hidden; padding: 2px;
+    width: 46px; height: 46px; border-radius: 11px; background: #fff;
+    border: 2px solid #0d47a1; flex-shrink: 0; overflow: hidden; padding: 2px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.18);
   }
-  .brand-circle img { width: 100%; height: 100%; object-fit: contain; border-radius: 9px; }
-  .brand-circle .flame { font-size: 18px; line-height: 1; }
-  .brand-circle .sub { font-family: 'Poppins', sans-serif; font-size: 7px; font-weight: 800; color: #c62828; line-height: 1.05; text-align: center; }
-  .brand-text h1 { font-size: 19px; font-weight: 900; line-height: 1.15; }
-  .brand-text p { color: var(--gold); font-size: 12px; font-weight: 700; margin-top: 1px; }
+  .brand-circle img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
+  .brand-banner-wrap {
+    flex: 1; min-width: 0; display: flex; align-items: center;
+  }
+  .brand-banner-wrap img {
+    width: 100%; max-height: 54px; object-fit: contain; object-position: left center; display: block;
+  }
 
-  .header-actions { display: flex; align-items: center; gap: 7px; }
+  .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
   .area-chip {
-    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
-    color: #fff; font-size: 11px; font-weight: 700; padding: 5px 9px;
-    border-radius: 99px; cursor: pointer; max-width: 108px;
+    background: var(--royal-blue); border: none;
+    color: #fff; font-size: 10.5px; font-weight: 700; padding: 5px 8px;
+    border-radius: 99px; cursor: pointer; max-width: 86px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    box-shadow: 0 2px 6px rgba(13,71,161,0.3);
   }
   .bell-btn {
-    position: relative; background: rgba(255,255,255,0.16); border: none; color: #fff;
-    width: 38px; height: 38px; border-radius: 50%; font-size: 18px;
+    position: relative; background: var(--royal-blue); border: none; color: #fff;
+    width: 35px; height: 35px; border-radius: 50%; font-size: 16px;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(13,71,161,0.3);
   }
   .badge-dot {
-    position: absolute; top: -2px; right: -2px;
+    position: absolute; top: -3px; right: -3px;
     background: #ff1744; color: #fff; font-family: 'Poppins', sans-serif;
-    font-size: 10px; font-weight: 800; min-width: 18px; height: 18px;
+    font-size: 9.5px; font-weight: 800; min-width: 17px; height: 17px;
     border-radius: 99px; display: flex; align-items: center; justify-content: center;
-    padding: 0 4px; border: 1.5px solid #0d47a1;
+    padding: 0 4px; border: 1.5px solid #ffee00;
   }
 
   /* BREAKING NEWS STRIP */
   .breaking-bar {
     background: linear-gradient(90deg, #b71c1c, #e53935);
     color: #fff; display: flex; align-items: center;
-    padding: 6px 10px; gap: 8px; border-top: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 10px; gap: 8px;
   }
   .breaking-tag {
     background: #990000; border: 1px solid rgba(255,255,255,0.65);
@@ -305,34 +313,34 @@
 </head>
 <body>
 
-<!-- ANIMATED LOGO SPLASH SCREEN -->
+<!-- ANIMATED LOGO + MASTHEAD SPLASH SCREEN -->
 <div id="splashScreen">
   <div class="splash-logo">
     <img id="splashLogoImg" src="logo.png" alt="Prajaa News" onerror="this.style.display='none';document.getElementById('splashFallback').style.display='block';">
-    <div id="splashFallback" style="display:none;">
-      <div class="splash-flame">🔥</div>
-      <div class="splash-mini">PRAJAA<br>NEWS</div>
-    </div>
+    <div id="splashFallback" style="display:none;font-weight:900;font-size:18px;color:#0d47a1;">PRAJAA</div>
   </div>
-  <div class="splash-title">ప్రజా న్యూస్ నెట్‌వర్క్</div>
-  <div class="splash-tag">నిజం.. మా లక్ష్యం..</div>
+  <img class="splash-banner-img" src="banner.jpg" alt="ప్రజా న్యూస్ నెట్‌వర్క్" onerror="this.style.display='none';document.getElementById('splashTextFallback').style.display='block';">
+  <div id="splashTextFallback" style="display:none;margin-top:14px;">
+    <div style="font-size:26px;font-weight:900;">ప్రజా న్యూస్ నెట్‌వర్క్</div>
+    <div style="font-size:15px;font-weight:700;color:#b71c1c;">నిజం.. సమాజం.. ప్రజా కోసం..</div>
+  </div>
   <div class="splash-bar"><span></span></div>
 </div>
 
-<!-- TOP ROYAL BLUE HEADER -->
+<!-- TOP YELLOW HEADER (Logo + Client Yellow Masthead Image) -->
 <header>
   <div class="header-top">
     <div class="brand-wrap" onclick="switchTab('home'); resetFilters();">
       <div class="brand-circle">
         <img id="headerLogoImg" src="logo.png" alt="Logo" onerror="this.style.display='none';document.getElementById('headerFallback').style.display='block';">
-        <div id="headerFallback" style="display:none;">
-          <span class="flame">🔥</span>
-          <span class="sub">PRAJAA<br>NEWS</span>
-        </div>
+        <div id="headerFallback" style="display:none;font-size:9px;font-weight:900;color:#0d47a1;text-align:center;">PRAJAA<br>NEWS</div>
       </div>
-      <div class="brand-text">
-        <h1>ప్రజా న్యూస్ నెట్‌వర్క్</h1>
-        <p>నిజం.. మా లక్ష్యం..</p>
+      <div class="brand-banner-wrap">
+        <img id="headerBannerImg" src="banner.jpg" alt="ప్రజా న్యూస్ నెట్‌వర్క్" onerror="this.style.display='none';document.getElementById('headerTextFallback').style.display='block';">
+        <div id="headerTextFallback" style="display:none;">
+          <h1 style="font-size:17px;font-weight:900;color:#072b6b;line-height:1.1;">ప్రజా న్యూస్ నెట్‌వర్క్</h1>
+          <p style="font-size:11px;font-weight:800;color:#b71c1c;">నిజం.. సమాజం.. ప్రజా కోసం..</p>
+        </div>
       </div>
     </div>
     <div class="header-actions">
@@ -591,10 +599,7 @@
     <div id="admSubSettings" class="panel-box" style="display:none;">
       <h3>📢 బ్రేకింగ్ న్యూస్ & కస్టమ్ యాడ్ బ్యానర్</h3>
 
-      <!-- STATUS BANNER FOR 2ND ADMIN WHEN WAITING FOR MAIN ADMIN APPROVAL -->
       <div id="secondAdminAdStatusBox" style="display:none;background:#eff6ff;border:1.5px solid #3b82f6;border-radius:10px;padding:10px;margin-bottom:12px;font-size:12.5px;font-weight:700;color:#1e3a8a;"></div>
-
-      <!-- MAIN ADMIN: PENDING 2ND ADMIN AD APPROVAL REQUEST -->
       <div id="pendingAdRequestBox" style="display:none;background:#fef3c7;border:1.5px solid #f59e0b;border-radius:10px;padding:10px;margin-bottom:12px;"></div>
 
       <div id="breakingEditGrp" class="input-grp"><label>Breaking News Ticker Text</label><input type="text" id="setBreakingInput"></div>
@@ -1334,7 +1339,6 @@
       alertBox.style.display = "none";
     }
 
-    // 2nd Admin Status Banner when waiting for Main Admin Approval
     const secAdBox = document.getElementById("secondAdminAdStatusBox");
     if (isSecond && siteSettings.pendingAdRequest) {
       const req = siteSettings.pendingAdRequest;
@@ -1344,7 +1348,6 @@
       secAdBox.style.display = "none";
     }
 
-    // Main Admin: Pending 2nd Admin Ad Approval Box
     const pendAdBox = document.getElementById("pendingAdRequestBox");
     if (isMain && siteSettings.pendingAdRequest) {
       const req = siteSettings.pendingAdRequest;
@@ -1671,6 +1674,7 @@
     return lines;
   }
 
+  // BRANDED NEWS CARD DOWNLOAD WITH YELLOW MASTHEAD HEADER
   window.downloadBrandedNewsCard = async () => {
     if (!activeArticle) return;
     const W = 800;
@@ -1683,13 +1687,13 @@
     mCtx.font = "23px 'Noto Sans Telugu', sans-serif";
     const bodyLines = getWrappedLines(mCtx, activeArticle.body, W - 68);
 
-    const headerH = 115;
+    const headerH = 135;
     const imgH = activeArticle.image ? 410 : 0;
     const locH = 54;
     const titleH = titleLines.length * 42 + 16;
     const bodyH = bodyLines.length * 34 + 30;
     const footerH = 74;
-    const totalH = Math.max(820, headerH + imgH + locH + titleH + bodyH + footerH + 20);
+    const totalH = Math.max(840, headerH + imgH + locH + titleH + bodyH + footerH + 20);
 
     const canvas = document.createElement("canvas");
     canvas.width = W;
@@ -1699,30 +1703,31 @@
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, totalH);
 
-    const grad = ctx.createLinearGradient(0, 0, W, 0);
-    grad.addColorStop(0, "#072b6b");
-    grad.addColorStop(1, "#1565c0");
-    ctx.fillStyle = grad;
+    // Top Yellow Masthead Header
+    ctx.fillStyle = "#ffee00";
     ctx.fillRect(0, 0, W, headerH);
 
     const logoEl = document.getElementById("headerLogoImg");
     ctx.fillStyle = "#ffffff";
-    ctx.beginPath(); ctx.roundRect(28, 18, 78, 78, 14); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(24, 22, 90, 90, 14); ctx.fill();
     if (logoEl && logoEl.complete && logoEl.naturalWidth > 0) {
       ctx.save();
-      ctx.beginPath(); ctx.roundRect(30, 20, 74, 74, 12); ctx.clip();
-      ctx.drawImage(logoEl, 30, 20, 74, 74);
+      ctx.beginPath(); ctx.roundRect(26, 24, 86, 86, 12); ctx.clip();
+      ctx.drawImage(logoEl, 26, 24, 86, 86);
       ctx.restore();
-    } else {
-      ctx.fillStyle = "#d32f2f"; ctx.font = "bold 18px sans-serif"; ctx.fillText("PRAJAA", 34, 64);
     }
 
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 32px 'Noto Sans Telugu', sans-serif";
-    ctx.fillText("ప్రజా న్యూస్ నెట్‌వర్క్", 125, 56);
-    ctx.fillStyle = "#ffeb3b";
-    ctx.font = "bold 20px 'Noto Sans Telugu', sans-serif";
-    ctx.fillText("నిజం.. మా లక్ష్యం..", 125, 90);
+    const bannerEl = document.getElementById("headerBannerImg");
+    if (bannerEl && bannerEl.complete && bannerEl.naturalWidth > 0) {
+      ctx.drawImage(bannerEl, 130, 12, W - 154, 112);
+    } else {
+      ctx.fillStyle = "#072b6b";
+      ctx.font = "bold 34px 'Noto Sans Telugu', sans-serif";
+      ctx.fillText("ప్రజా న్యూస్ నెట్‌వర్క్", 135, 64);
+      ctx.fillStyle = "#b71c1c";
+      ctx.font = "bold 20px 'Noto Sans Telugu', sans-serif";
+      ctx.fillText("నిజం.. సమాజం.. ప్రజా కోసం..", 135, 98);
+    }
 
     let y = headerH + 20;
 
@@ -1757,9 +1762,10 @@
       y += line === "" ? 18 : 34;
     }
 
-    ctx.fillStyle = "#072b6b";
+    // Bottom Yellow + Blue Brand Footer
+    ctx.fillStyle = "#ffee00";
     ctx.fillRect(0, totalH - footerH, W, footerH);
-    ctx.fillStyle = "#ffeb3b";
+    ctx.fillStyle = "#072b6b";
     ctx.font = "bold 22px 'Noto Sans Telugu', sans-serif";
     ctx.fillText("ప్రజా న్యూస్ నెట్‌వర్క్ — PRAJAA NEWS NETWORK APP", 34, totalH - 28);
 
