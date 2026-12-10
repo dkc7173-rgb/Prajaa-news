@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ప్రజా న్యూస్ నెట్‌వర్క్ - తెలుగు దినపత్రిక & E-Paper</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow-main: #ffee00;
+    --navy-dark: #062152;
+    --royal-blue: #0d47a1;
+    --breaking-red: #c62828;
+    --bg: #f3f5f8;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Noto Sans Telugu', 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 72px;
+  }
+
+  /* TOP DATE & EPAPER UTILITY BAR (News Portal Style) */
+  .top-utility {
+    background: var(--navy-dark);
+    color: #fff;
+    font-size: 11px;
+    padding: 5px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .epaper-pill-top {
+    background: #ffeb3b;
+    color: #062152;
+    font-weight: 900;
+    padding: 2px 10px;
+    border-radius: 99px;
+    border: none;
+    font-size: 11px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* YELLOW MASTHEAD HEADER */
+  .masthead {
+    background: var(--yellow-main);
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 2px solid #eab308;
+  }
+  .mast-left { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; cursor: pointer; }
+  .mast-logo {
+    width: 50px; height: 50px; border-radius: 11px; background: #fff;
+    border: 2px solid var(--royal-blue); padding: 2px; flex-shrink: 0; overflow: hidden;
+  }
+  .mast-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
+  .mast-banner { flex: 1; min-width: 0; }
+  .mast-banner img { width: 100%; max-height: 54px; object-fit: contain; object-position: left center; display: block; }
+
+  /* NAVY BLUE HORIZONTAL CATEGORY BAR (AVN Aryavartha Style) */
+  .nav-strip {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--royal-blue);
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  }
+  .nav-strip::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    background: none; border: none; color: #fff;
+    padding: 10px 14px; font-family: inherit;
+    font-size: 13.5px; font-weight: 800;
+    white-space: nowrap; cursor: pointer;
+    border-bottom: 3px solid transparent;
+  }
+  .nav-tab.active {
+    background: rgba(255,255,255,0.14);
+    border-bottom-color: #ffeb3b;
+    color: #ffeb3b;
+  }
+  .nav-tab.epaper-nav {
+    background: #d32f2f;
+    color: #fff;
+  }
+
+  /* BREAKING NEWS TICKER */
+  .ticker-bar {
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    padding: 6px 10px;
+    gap: 8px;
+  }
+  .ticker-badge {
+    background: var(--breaking-red);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .ticker-text {
+    flex: 1; overflow: hidden; white-space: nowrap;
+    font-size: 13px; font-weight: 700; color: #b91c1c;
+  }
+  .ticker-text span { display: inline-block; padding-left: 100%; animation: slideTick 18s linear infinite; }
+  @keyframes slideTick { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+  .container { max-width: 680px; margin: 0 auto; padding: 10px 12px; }
+
+  /* NEWSPAPER PORTAL FEATURED LEAD + SIDE STORIES */
+  .lead-box {
+    background: #fff; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08); margin-bottom: 12px;
+    border: 1px solid #e2e8f0; cursor: pointer;
+  }
+  .lead-img { position: relative; height: 215px; background: #0f172a; }
+  .lead-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lead-tag {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--breaking-red); color: #fff;
+    font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 5px;
+  }
+  .lead-info { padding: 12px 14px; }
+  .lead-info h2 { font-size: 19px; font-weight: 900; line-height: 1.35; color: #0f172a; }
+  .lead-info p { font-size: 13px; color: #475569; margin-top: 5px; line-height: 1.5; }
+
+  /* SECTION HEADING WITH YELLOW/BLUE ACCENT */
+  .sec-head {
+    display: flex; justify-content: space-between; align-items: center;
+    border-left: 5px solid var(--royal-blue);
+    background: #fff; padding: 8px 12px; margin: 12px 0 9px;
+    border-radius: 0 8px 8px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .sec-head h3 { font-size: 16px; font-weight: 900; color: var(--navy-dark); }
+  .sec-head span { font-size: 11px; font-weight: 700; color: var(--royal-blue); }
+
+  /* AD BANNER */
+  .ad-strip {
+    background: linear-gradient(90deg, #ffee00, #ffd600);
+    border: 1.5px dashed #0d47a1; border-radius: 10px;
+    padding: 10px 14px; margin: 10px 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .ad-strip h4 { font-size: 14px; font-weight: 900; color: var(--navy-dark); }
+  .ad-strip p { font-size: 12px; font-weight: 700; color: #334155; }
+
+  /* NEWS LIST CARDS */
+  .news-item {
+    background: #fff; border-radius: 10px; padding: 10px;
+    display: flex; gap: 11px; margin-bottom: 9px;
+    border: 1px solid #e5e7eb; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    cursor: pointer;
+  }
+  .news-item img { width: 112px; height: 84px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+  .news-item-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .cat-chip {
+    display: inline-block; width: fit-content;
+    background: #e0f2fe; color: #0369a1;
+    font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 4px;
+  }
+  .news-item h4 { font-size: 14.5px; font-weight: 800; line-height: 1.35; margin: 4px 0; }
+  .news-item small { font-size: 11px; color: var(--muted); }
+
+  /* E-PAPER VIEWER SECTION */
+  .epaper-card {
+    background: #fff; border-radius: 12px; padding: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08); border: 1px solid #e2e8f0;
+  }
+  .epaper-controls {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center;
+  }
+  .epaper-controls select, .epaper-controls input {
+    padding: 7px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-weight: 700;
+  }
+  .page-pills { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; }
+  .page-pill {
+    padding: 6px 13px; border-radius: 8px; border: 1.5px solid var(--royal-blue);
+    background: #fff; color: var(--royal-blue); font-weight: 800; font-size: 12px; cursor: pointer;
+  }
+  .page-pill.active { background: var(--royal-blue); color: #fff; }
+  .epaper-sheet {
+    border: 2px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #fff;
+  }
+  /* Simulated Newspaper Front Page Preview for Client Demo */
+  .demo-paper-page {
+    padding: 14px; background: #fffdf5; color: #111;
+  }
+  .paper-mast {
+    background: var(--yellow-main); border: 2px solid #0d47a1; padding: 8px;
+    text-align: center; border-radius: 6px; margin-bottom: 10px;
+  }
+  .paper-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+  .paper-col { border: 1px solid #cbd5e1; padding: 8px; background: #fff; border-radius: 6px; }
+
+  /* BOTTOM BAR */
+  .bottom-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    background: #fff; border-top: 1px solid #e2e8f0;
+    display: flex; justify-content: space-around; padding: 7px 0;
+  }
+  .b-btn {
+    border: none; background: none; color: #64748b;
+    display: flex; flex-direction: column; align-items: center;
+    font-size: 11px; font-weight: 800; cursor: pointer; flex: 1;
+  }
+  .b-btn.active { color: var(--royal-blue); }
+</style>
+</head>
+<body>
+
+  <!-- TOP DATE + QUICK E-PAPER BUTTON -->
+  <div class="top-utility">
+    <span id="todayDateText">గురువారం, 10 డిసెంబర్ 2026 • హైదరాబాద్ / అమరావతి</span>
+    <button class="epaper-pill-top" onclick="showSection('epaper')">📰 నేటి E-Paper</button>
+  </div>
+
+  <!-- YELLOW MASTHEAD HEADER -->
+  <div class="masthead">
+    <div class="mast-left" onclick="showSection('news')">
+      <div class="mast-logo">
+        <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
+      </div>
+      <div class="mast-banner">
+        <img src="banner.jpg" alt="ప్రజా న్యూస్ నెట్‌వర్క్" onerror="this.style.display='none';document.getElementById('fallbackTitle').style.display='block';">
+        <div id="fallbackTitle" style="display:none;">
+          <h1 style="font-size:20px;font-weight:900;color:#062152;">ప్రజా న్యూస్ నెట్‌వర్క్</h1>
+          <p style="font-size:11px;font-weight:800;color:#b71c1c;">నిజం.. సమాజం.. ప్రజా కోసం.. తెలుగు దినపత్రిక</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVY BLUE CATEGORY NAVIGATION BAR -->
+  <div class="nav-strip">
+    <button class="nav-tab active" onclick="filterCat('ALL', this)">హోమ్</button>
+    <button class="nav-tab" onclick="filterCat('తాజా వార్తలు', this)">తాజా వార్తలు</button>
+    <button class="nav-tab" onclick="filterCat('తెలంగాణ', this)">తెలంగాణ</button>
+    <button class="nav-tab" onclick="filterCat('ఆంధ్రప్రదేశ్', this)">ఆంధ్రప్రదేశ్</button>
+    <button class="nav-tab" onclick="filterCat('రాజకీయాలు', this)">రాజకీయాలు</button>
+    <button class="nav-tab" onclick="filterCat('క్రీడలు', this)">క్రీడలు</button>
+    <button class="nav-tab" onclick="filterCat('సినిమా', this)">సినిమా</button>
+    <button class="nav-tab epaper-nav" onclick="showSection('epaper')">📰 E-Paper</button>
+  </div>
+
+  <!-- RED BREAKING NEWS TICKER -->
+  <div class="ticker-bar">
+    <span class="ticker-badge">బ్రేకింగ్ న్యూస్</span>
+    <div class="ticker-text">
+      <span>ప్రజా న్యూస్ నెట్‌వర్క్ తెలుగు దినపత్రిక & డిజిటల్ పోర్టల్ — తాజా వార్తలు, జిల్లా ఎడిషన్లు మరియు నేటి E-Paper అందుబాటులో ఉన్నాయి...</span>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 1: NEWS PORTAL VIEW ==================== -->
+  <div id="newsSection" class="container">
+    <!-- Lead Story -->
+    <div class="lead-box">
+      <div class="lead-img">
+        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80" alt="Lead">
+        <span class="lead-tag">ప్రధాన వార్త • తెలంగాణ / ఏపీ</span>
+      </div>
+      <div class="lead-info">
+        <h2>ప్రజా సమస్యల పరిష్కారమే లక్ష్యంగా ప్రజా న్యూస్ నెట్‌వర్క్ డిజిటల్ & E-Paper సేవలు ప్రారంభం</h2>
+        <p>రాష్ట్రవ్యాప్తంగా ఉన్న ప్రతి మండలం, జిల్లా నుండి తాజా వార్తలను వేగంగా పాఠకులకు చేరవేసేందుకు సరికొత్త న్యూస్ పోర్టల్...</p>
+      </div>
+    </div>
+
+    <!-- Advertisement Banner -->
+    <div class="ad-strip">
+      <div>
+        <h4>📢 మీ వ్యాపార ప్రకటనల కోసం</h4>
+        <p>ప్రజా న్యూస్ నెట్‌వర్క్ దినపత్రిక & యాప్‌లో యాడ్స్ కోసం సంప్రదించండి</p>
+      </div>
+      <span style="background:#0d47a1;color:#fff;padding:6px 10px;border-radius:6px;font-size:11px;font-weight:800;">AD SPACE</span>
+    </div>
+
+    <div class="sec-head">
+      <h3 id="catHeading">తాజా వార్తలు (Latest News)</h3>
+      <span>LIVE UPDATES</span>
+    </div>
+
+    <div id="sampleNewsList"></div>
+  </div>
+
+  <!-- ==================== SECTION 2: E-PAPER READER VIEW ==================== -->
+  <div id="epaperSection" class="container" style="display:none;">
+    <div class="epaper-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="color:#062152;font-size:17px;font-weight:900;">📰 ప్రజా న్యూస్ నెట్‌వర్క్ — నేటి E-Paper</h3>
+        <button onclick="downloadSamplePaper()" style="background:#16a34a;color:#fff;border:none;padding:6px 11px;border-radius:7px;font-weight:800;font-size:12px;cursor:pointer;">📥 Download Page</button>
+      </div>
+
+      <div class="epaper-controls">
+        <input type="date" id="epaperDate" value="2026-12-10">
+        <select id="epaperEdition">
+          <option>మెయిన్ ఎడిషన్ (AP & TS)</option>
+          <option>హైదరాబాద్ జిల్లా</option>
+          <option>ప్రకాశం జిల్లా</option>
+          <option>సంగారెడ్డి జిల్లా</option>
+        </select>
+      </div>
+
+      <div class="page-pills">
+        <button class="page-pill active" onclick="selectPaperPage(1, this)">పేజీ 1 (Front Page)</button>
+        <button class="page-pill" onclick="selectPaperPage(2, this)">పేజీ 2 (రాష్ట్రీయం)</button>
+        <button class="page-pill" onclick="selectPaperPage(3, this)">పేజీ 3 (జిల్లా వార్తలు)</button>
+        <button class="page-pill" onclick="selectPaperPage(4, this)">పేజీ 4 (క్రీడలు & సినిమా)</button>
+      </div>
+
+      <!-- E-Paper Page Display -->
+      <div class="epaper-sheet" id="epaperCanvasBox">
+        <div class="demo-paper-page">
+          <div class="paper-mast">
+            <img src="banner.jpg" style="max-height:48px;object-fit:contain;" alt="Masthead" onerror="this.style.display='none'">
+            <div style="font-size:11px;font-weight:800;color:#062152;margin-top:3px;" id="paperPageMeta">
+              గురువారం, 10 డిసెంబర్ 2026 • మెయిన్ ఎడిషన్ • పేజీ 1
+            </div>
+          </div>
+          <div class="paper-grid">
+            <div class="paper-col">
+              <h4 style="font-size:16px;font-weight:900;color:#b71c1c;margin-bottom:6px;">అభివృద్ధి పనుల్లో వేగం పెంచాలి: అధికారులకు ఆదేశాలు</h4>
+              <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=600&q=80" style="width:100%;height:120px;object-fit:cover;border-radius:4px;margin-bottom:6px;">
+              <p style="font-size:12px;line-height:1.5;color:#1f2937;">ప్రజా సమస్యలను ఎప్పటికప్పుడు పరిష్కరించేందుకు క్షేత్రస్థాయిలో అధికారులు పర్యటించాలని ప్రభుత్వం సూచించింది. తాగునీరు, రహదారుల మరమ్మతులకు ప్రాధాన్యత ఇవ్వాలని ఆదేశించారు.</p>
+            </div>
+            <div class="paper-col">
+              <h5 style="font-size:13px;font-weight:900;color:#0d47a1;border-bottom:1px solid #cbd5e1;padding-bottom:4px;margin-bottom:6px;">ముఖ్య అంశాలు</h5>
+              <p style="font-size:11.5px;margin-bottom:8px;">• రైతులకు సకాలంలో ఎరువులు, విత్తనాలు అందుబాటులో ఉంచాలి.</p>
+              <p style="font-size:11.5px;margin-bottom:8px;">• ప్రభుత్వ పాఠశాలల్లో మౌలిక వసతుల కల్పనకు నిధులు విడుదల.</p>
+              <p style="font-size:11.5px;">• నేటి నుంచి జిల్లా స్థాయి క్రీడా పోటీలు ప్రారంభం.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-bar">
+    <button class="b-btn active" id="bNews" onclick="showSection('news')"><span>🏠</span>హోమ్ న్యూస్</button>
+    <button class="b-btn" id="bEpaper" onclick="showSection('epaper')"><span>📰</span>E-Paper</button>
+    <button class="b-btn" onclick="alert('ఈ శాంపిల్ క్లయింట్ అప్రూవ్ చేసిన తర్వాత, మన పూర్తి Admin + Reporter + Push Notifications సిస్టమ్‌తో కలుపుదాం!')"><span>⚙️</span>Admin Info</button>
+  </div>
+
+<script>
+  const sampleItems = [
+    { cat: "తెలంగాణ", loc: "హైదరాబాద్", title: "నగరంలో ట్రాఫిక్ నియంత్రణకు కొత్త ఫ్లైఓవర్ల నిర్మాణ పనులు వేగవంతం", img: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=400&q=80", time: "25 ని. క్రితం" },
+    { cat: "ఆంధ్రప్రదేశ్", loc: "ప్రకాశం జిల్లా", title: "యర్రగొండపాలెం నియోజకవర్గంలో సాగునీటి ప్రాజెక్టుల పరిశీలన", img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=400&q=80", time: "1 గం. క్రితం" },
+    { cat: "రాజకీయాలు", loc: "అమరావతి", title: "రాష్ట్ర బడ్జెట్ సమావేశాలపై కీలక భేటీ — సంక్షేమ పథకాలపై చర్చ", img: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=400&q=80", time: "2 గం. క్రితం" },
+    { cat: "క్రీడలు", loc: "స్పోర్ట్స్ డెస్క్", title: "టీ20 సిరీస్‌లో భారత యువ బ్యాటర్ల అద్భుత ప్రదర్శన", img: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=400&q=80", time: "3 గం. క్రితం" }
+  ];
+
+  function renderSampleList(cat = "ALL") {
+    const list = cat === "ALL" ? sampleItems : sampleItems.filter(x => x.cat === cat);
+    document.getElementById("sampleNewsList").innerHTML = (list.length ? list : sampleItems).map(item => `
+      <div class="news-item">
+        <img src="${item.img}" alt="">
+        <div class="news-item-body">
+          <span class="cat-chip">${item.cat} • 📍 ${item.loc}</span>
+          <h4>${item.title}</h4>
+          <small>✍️ ప్రజా న్యూస్ డెస్క్ • ${item.time}</small>
+        </div>
+      </div>
+    `).join("");
+  }
+  renderSampleList();
+
+  function filterCat(cat, btn) {
+    showSection("news");
+    document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("catHeading").textContent = cat === "ALL" ? "తాజా వార్తలు (Latest News)" : cat;
+    renderSampleList(cat);
+  }
+
+  function showSection(sec) {
+    document.getElementById("newsSection").style.display = sec === "news" ? "block" : "none";
+    document.getElementById("epaperSection").style.display = sec === "epaper" ? "block" : "none";
+    document.getElementById("bNews").classList.toggle("active", sec === "news");
+    document.getElementById("bEpaper").classList.toggle("active", sec === "epaper");
+    window.scrollTo(0, 0);
+  }
+
+  function selectPaperPage(pageNo, btn) {
+    document.querySelectorAll(".page-pill").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    const ed = document.getElementById("epaperEdition").value;
+    document.getElementById("paperPageMeta").textContent = `గురువారం, 10 డిసెంబర్ 2026 • ${ed} • పేజీ ${pageNo}`;
+  }
+
+  function downloadSamplePaper() {
+    alert("📥 E-Paper పేజీ ఫోన్ గ్యాలరీలో PDF / Image రూపంలో సేవ్ అవుతుంది!");
+  }
+</script>
+</body>
+</html>
