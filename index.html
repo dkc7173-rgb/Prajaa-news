@@ -52,7 +52,7 @@
   .splash-bar span { display: block; height: 100%; width: 45%; background: #0d47a1; border-radius: 99px; animation: loadSlide 1.2s infinite ease-in-out; }
   @keyframes loadSlide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
 
-  /* YELLOW HEADER WITH LOGO + MASTHEAD BANNER IMAGE */
+  /* YELLOW HEADER */
   header {
     position: sticky; top: 0; z-index: 100;
     background: var(--header-yellow);
@@ -327,7 +327,7 @@
   <div class="splash-bar"><span></span></div>
 </div>
 
-<!-- TOP YELLOW HEADER (Logo + Client Yellow Masthead Image) -->
+<!-- TOP YELLOW HEADER -->
 <header>
   <div class="header-top">
     <div class="brand-wrap" onclick="switchTab('home'); resetFilters();">
@@ -364,11 +364,8 @@
 
 <!-- ==================== TAB 1: HOME ==================== -->
 <div id="homeView" class="view-section active container">
-
-  <!-- JIOHOTSTAR STYLE STACKED TOP NEWS + AD SLIDER -->
   <div id="hotstarCarouselSection"></div>
 
-  <!-- 2-COLUMN COLORFUL CATEGORY GRID -->
   <div class="cat-grid">
     <button class="cat-btn c-latest active" data-cat="తాజా వార్తలు" onclick="selectCategory(this)"><span class="cat-icon">📰</span> తాజా వార్తలు</button>
     <button class="cat-btn c-district" data-cat="జిల్లా వార్తలు" onclick="selectCategory(this)"><span class="cat-icon">📍</span> జిల్లా వార్తలు</button>
@@ -378,7 +375,6 @@
     <button class="cat-btn c-cinema" data-cat="సినిమా" onclick="selectCategory(this)"><span class="cat-icon">🎬</span> సినిమా</button>
   </div>
 
-  <!-- AREA SCOPE FILTER PILLS -->
   <div class="scope-scroll">
     <button class="scope-pill active" data-scope="ALL" onclick="selectScope(this)">అన్ని ప్రాంతాలు</button>
     <button class="scope-pill" data-scope="Local" onclick="selectScope(this)">లోకల్ (Local)</button>
@@ -389,7 +385,6 @@
     <button class="scope-pill" data-scope="International" onclick="selectScope(this)">అంతర్జాతీయం</button>
   </div>
 
-  <!-- CUSTOMIZABLE ADVERTISEMENT BANNER -->
   <div class="ad-banner" id="adBannerBox">
     <img id="adBannerImg" class="ad-media" style="display:none;" alt="Ad">
     <video id="adBannerVid" class="ad-media" style="display:none;" controls autoplay muted loop playsinline></video>
@@ -402,7 +397,6 @@
     </div>
   </div>
 
-  <!-- LIVE FILTERED NEWS LIST -->
   <div id="newsFeedList">
     <div class="panel-box" style="text-align:center;color:#64748b;">వార్తలు లోడ్ అవుతున్నాయి...</div>
   </div>
@@ -420,14 +414,12 @@
 <!-- ==================== TAB 3: MORE ==================== -->
 <div id="moreView" class="view-section container">
 
-  <!-- AREA LOCATION SETTINGS -->
   <div class="panel-box">
     <h3>📍 మీ ప్రాంతం (Hyperlocal Feed Priority)</h3>
     <p style="font-size:12px;color:#475569;margin-bottom:8px;">మీ జిల్లా / మండలం ఎంచుకుంటే మీ ప్రాంతపు వార్తలు ముందుగా కనిపిస్తాయి.</p>
     <button class="btn-primary" onclick="openAreaModal()">ఏరియా మార్చండి (<span id="savedAreaLabel">అన్ని ఏరియాలు</span>)</button>
   </div>
 
-  <!-- LOGIN / REGISTER SECTION -->
   <div class="panel-box" id="authBox">
     <h3>👤 రిపోర్టర్ / అడ్మిన్ లాగిన్ & రిజిస్ట్రేషన్</h3>
     <div style="display:flex;gap:6px;margin-bottom:12px;">
@@ -452,7 +444,7 @@
     </div>
   </div>
 
-  <!-- REPORTER DASHBOARD -->
+  <!-- REPORTER DASHBOARD (Direct Instant Publish — No Admin Approval Needed for News) -->
   <div id="reporterDashboard" style="display:none;">
     <div class="panel-box">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
@@ -480,7 +472,7 @@
     </div>
 
     <div class="panel-box" id="reporterPostBox" style="display:none;">
-      <h3>✍️ కొత్త వార్త / వీడియో పంపండి</h3>
+      <h3>✍️ కొత్త వార్త / వీడియో డైరెక్ట్ పబ్లిష్ (Instant Live)</h3>
       <div class="input-grp"><label>వార్త శీర్షిక (Headline) *</label><input type="text" id="repNewsTitle" placeholder="తెలుగులో హెడ్‌లైన్ రాయండి..."></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <div class="input-grp">
@@ -510,7 +502,7 @@
       <div class="input-grp"><label>ఫోటో అప్‌లోడ్ (Gallery)</label><input type="file" id="repNewsImg" accept="image/*"></div>
       <div class="input-grp"><label>వీడియో అప్‌లోడ్ (Gallery Video — Max 750KB)</label><input type="file" id="repNewsVidFile" accept="video/*"></div>
       <div class="input-grp"><label>పూర్తి వార్త వివరాలు *</label><textarea id="repNewsBody" rows="4" placeholder="పూర్తి వార్తను ఇక్కడ రాయండి..."></textarea></div>
-      <button class="btn-primary" id="repSubmitBtn" onclick="submitNews(false)">అడ్మిన్ అప్రూవల్‌కు పంపండి</button>
+      <button class="btn-primary" id="repSubmitBtn" onclick="submitNews(false)">వెంటనే లైవ్‌లో పబ్లిష్ చేయండి</button>
     </div>
   </div>
 
@@ -529,7 +521,6 @@
 
     <div class="scope-scroll">
       <button class="scope-pill active" onclick="switchAdminSub('post', this)">➕ డైరెక్ట్ న్యూస్ / వీడియో</button>
-      <button class="scope-pill" onclick="switchAdminSub('newsApp', this)">📰 న్యూస్ అప్రూవల్స్ (<span id="pendNewsCnt">0</span>)</button>
       <button class="scope-pill" onclick="switchAdminSub('manageNews', this)">⭐ Top News & డిలీట్ (<span id="liveNewsCnt">0</span>)</button>
       <button class="scope-pill" onclick="switchAdminSub('empApp', this)">👥 రిపోర్టర్స్ & 2nd Admin (<span id="pendEmpCnt">0</span>)</button>
       <button class="scope-pill" id="admSettingsTabBtn" onclick="switchAdminSub('settings', this)">📢 బ్రేకింగ్ & యాడ్స్ (<span id="pendAdBadge">0</span>)</button>
@@ -576,13 +567,7 @@
       <button class="btn-primary" id="admPublishBtn" onclick="submitNews(true)">వెంటనే పబ్లిష్ చేయండి</button>
     </div>
 
-    <!-- SUB 2: PENDING NEWS APPROVALS -->
-    <div id="admSubNews" class="panel-box" style="display:none;">
-      <h3>📰 రిపోర్టర్లు పంపిన వార్తలు (Approve / Reject)</h3>
-      <div id="pendingNewsList"></div>
-    </div>
-
-    <!-- SUB 2B: CHOOSE TOP NEWS & DELETE LIVE NEWS -->
+    <!-- SUB 2: CHOOSE TOP NEWS & DELETE LIVE NEWS -->
     <div id="admSubManageNews" class="panel-box" style="display:none;">
       <h3>⭐ Top News ఎంపిక & లైవ్ న్యూస్ డిలీట్</h3>
       <p style="font-size:12px;color:#475569;margin-bottom:8px;"><strong>⭐ Top</strong> బటన్ నొక్కిన వార్తలు హోమ్ పేజీ టాప్ స్లైడర్‌లో కనిపిస్తాయి.</p>
@@ -721,6 +706,10 @@
     measurementId: "G-C22975F3L6"
   };
 
+  // ONESIGNAL PUSH NOTIFICATION KEYS (Optional: paste your keys if using OneSignal)
+  const ONESIGNAL_APP_ID = "YOUR_ONESIGNAL_APP_ID";
+  const ONESIGNAL_REST_KEY = "YOUR_ONESIGNAL_REST_API_KEY";
+
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
@@ -753,6 +742,42 @@
 
   function isAnyAdmin() {
     return isMainAdminUser() || isSecondAdminUser();
+  }
+
+  function syncOneSignalRoleTag() {
+    const roleVal = isAnyAdmin() ? "admin" : "reader";
+    try {
+      if (window.median && window.median.onesignal && window.median.onesignal.tags) {
+        window.median.onesignal.tags.sendTags({ role: roleVal });
+      } else if (window.gonative && window.gonative.onesignal && window.gonative.onesignal.tags) {
+        window.gonative.onesignal.tags.sendTags({ role: roleVal });
+      }
+    } catch (e) {}
+  }
+
+  async function sendOneSignalPush({ title, message, adminsOnly = false }) {
+    if (!ONESIGNAL_APP_ID || ONESIGNAL_APP_ID.includes("YOUR_")) return;
+    try {
+      const payload = {
+        app_id: ONESIGNAL_APP_ID,
+        headings: { en: title },
+        contents: { en: message },
+        android_accent_color: "FF0D47A1"
+      };
+      if (adminsOnly) {
+        payload.filters = [{ field: "tag", key: "role", relation: "=", value: "admin" }];
+      } else {
+        payload.included_segments = ["All"];
+      }
+      await fetch("https://onesignal.com/api/v1/notifications", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Authorization": "Basic " + ONESIGNAL_REST_KEY
+        },
+        body: JSON.stringify(payload)
+      });
+    } catch (e) {}
   }
 
   function extractYouTubeID(url) {
@@ -975,7 +1000,7 @@
     const listBox = document.getElementById("newsFeedList");
 
     if (approved.length === 0) {
-      listBox.innerHTML = `<div class="panel-box" style="text-align:center;color:#64748b;">ఇంకా వార్తలు పబ్లిష్ అవ్వలేదు. Admin లాగిన్ అయి మొదటి వార్త పోస్ట్ చేయండి!</div>`;
+      listBox.innerHTML = `<div class="panel-box" style="text-align:center;color:#64748b;">ఇంకా వార్తలు పబ్లిష్ అవ్వలేదు. మొదటి వార్త పోస్ట్ చేయండి!</div>`;
       return;
     }
 
@@ -1115,6 +1140,8 @@
     const isSecond = isSecondAdminUser();
     const isReporter = currentUser && currentUser.role === "reporter";
 
+    syncOneSignalRoleTag();
+
     document.getElementById("authBox").style.display = currentUser ? "none" : "block";
     document.getElementById("reporterDashboard").style.display = isReporter ? "block" : "none";
     document.getElementById("adminDashboard").style.display = (isMain || isSecond) ? "block" : "none";
@@ -1185,7 +1212,14 @@
       currentUser = { id: docRef.id, ...newRep, role: "reporter" };
       localStorage.setItem("prajaa_user", JSON.stringify(currentUser));
       syncAuthUI();
-      alert("✅ రిజిస్ట్రేషన్ పూర్తయింది! Admin అప్రూవల్ తర్వాత వార్తలు & వీడియోలు పంపవచ్చు.");
+
+      await sendOneSignalPush({
+        title: "👤 కొత్త రిపోర్టర్ రిజిస్ట్రేషన్",
+        message: `${name} (${area}) రిపోర్టర్ అప్రూవల్ కోసం అప్లై చేశారు.`,
+        adminsOnly: true
+      });
+
+      alert("✅ రిజిస్ట్రేషన్ పూర్తయింది! Admin అప్రూవల్ తర్వాత వార్తలు & వీడియోలు పోస్ట్ చేయవచ్చు.");
     } catch (e) {
       alert("ఎర్రర్: " + e.message);
     } finally {
@@ -1254,6 +1288,7 @@
     document.getElementById("repApprovedCount").textContent = currentUser.approvedCount || 0;
   }
 
+  // DIRECT INSTANT PUBLISH FOR BOTH EMPLOYEES & ADMINS (NO NEWS APPROVAL NEEDED)
   window.submitNews = async (isAdmin) => {
     const title = document.getElementById(isAdmin ? "admTitle" : "repNewsTitle").value.trim();
     const category = document.getElementById(isAdmin ? "admCat" : "repNewsCat").value;
@@ -1268,7 +1303,7 @@
     if (!title || !location || !body) return alert("దయచేసి శీర్షిక, ప్రాంతం మరియు పూర్తి వార్త రాయండి.");
 
     const btn = document.getElementById(isAdmin ? "admPublishBtn" : "repSubmitBtn");
-    btn.disabled = true; btn.textContent = "అప్‌లోడ్ అవుతోంది...";
+    btn.disabled = true; btn.textContent = "పబ్లిష్ అవుతోంది...";
 
     try {
       const imgData = imgInput.files[0] ? await compressImage(imgInput.files[0], 720, 0.72) : "";
@@ -1280,11 +1315,24 @@
         videoData,
         youtubeUrl,
         isTopNews,
-        status: isAdmin ? "approved" : "pending",
+        status: "approved",
         authorName: isAdmin ? (currentUser.name || "Prajaa News Desk") : currentUser.name,
         authorEmail: currentUser.email,
         authorId: isAdmin ? "admin" : currentUser.id,
         createdAtMs: Date.now()
+      });
+
+      if (!isAdmin && currentUser.id) {
+        try {
+          await updateDoc(doc(db, "reporters", currentUser.id), { approvedCount: increment(1) });
+        } catch (e) {}
+      }
+
+      // Send live news push notification to all app users
+      await sendOneSignalPush({
+        title: `🔴 ప్రజా న్యూస్ నెట్‌వర్క్ (${location})`,
+        message: title,
+        adminsOnly: false
       });
 
       document.getElementById(isAdmin ? "admTitle" : "repNewsTitle").value = "";
@@ -1295,21 +1343,18 @@
       }
       imgInput.value = ""; vidInput.value = "";
 
-      alert(isAdmin
-        ? "✅ వార్త / వీడియో లైవ్‌లో పబ్లిష్ అయింది!"
-        : "✅ మీ వార్త Admin Approval కోసం పంపబడింది!");
+      alert("✅ మీ వార్త వెంటనే లైవ్‌లో పబ్లిష్ అయింది!");
     } catch (err) {
       alert("ఎర్రర్: " + err.message);
     } finally {
       btn.disabled = false;
-      btn.textContent = isAdmin ? "వెంటనే పబ్లిష్ చేయండి" : "అడ్మిన్ అప్రూవల్‌కు పంపండి";
+      btn.textContent = "వెంటనే లైవ్‌లో పబ్లిష్ చేయండి";
     }
   };
 
   function updateAdminDashboard() {
     const isMain = isMainAdminUser();
     const isSecond = isSecondAdminUser();
-    const pendNews = allNews.filter(n => n.status === "pending");
     const liveNews = allNews.filter(n => n.status === "approved");
 
     const seenKeys = new Set();
@@ -1326,15 +1371,14 @@
     const pendEmps = uniqueReporters.filter(r => r.status === "pending");
     const hasPendingAd = siteSettings.pendingAdRequest ? 1 : 0;
 
-    document.getElementById("pendNewsCnt").textContent = pendNews.length;
     document.getElementById("liveNewsCnt").textContent = liveNews.length;
     document.getElementById("pendEmpCnt").textContent = pendEmps.length;
     document.getElementById("pendAdBadge").textContent = hasPendingAd;
 
     const alertBox = document.getElementById("adminPendingAlert");
-    if (pendNews.length > 0 || pendEmps.length > 0 || (isMain && hasPendingAd > 0)) {
+    if (pendEmps.length > 0 || (isMain && hasPendingAd > 0)) {
       alertBox.style.display = "block";
-      alertBox.textContent = `🔔 పెండింగ్ అప్రూవల్స్: ${pendEmps.length} రిపోర్టర్లు | ${pendNews.length} వార్తలు ${isMain && hasPendingAd ? "| 1 Ad రిక్వెస్ట్" : ""}`;
+      alertBox.textContent = `🔔 పెండింగ్ అప్రూవల్స్: ${pendEmps.length} రిపోర్టర్లు ${isMain && hasPendingAd ? "| 1 Ad రిక్వెస్ట్" : ""}`;
     } else {
       alertBox.style.display = "none";
     }
@@ -1343,7 +1387,7 @@
     if (isSecond && siteSettings.pendingAdRequest) {
       const req = siteSettings.pendingAdRequest;
       secAdBox.style.display = "block";
-      secAdBox.innerHTML = `⏳ మీ Ad రిక్వెస్ట్ (<strong>${req.action === "delete" ? "Ad Delete" : req.adTitle || "New Ad"}</strong>) Main Admin అప్రూవల్ కోసం వేచి ఉంది. అప్రూవ్ అయిన వెంటనే హోమ్ పేజీలో అప్‌డేట్ అవుతుంది.`;
+      secAdBox.innerHTML = `⏳ మీ Ad రిక్వెస్ట్ (<strong>${req.action === "delete" ? "Ad Delete" : req.adTitle || "New Ad"}</strong>) Main Admin అప్రూవల్ కోసం వేచి ఉంది.`;
     } else {
       secAdBox.style.display = "none";
     }
@@ -1369,29 +1413,13 @@
       pendAdBox.style.display = "none";
     }
 
-    document.getElementById("pendingNewsList").innerHTML = pendNews.length === 0
-      ? `<p style="color:#64748b;font-size:13px;">పెండింగ్ వార్తలు లేవు.</p>`
-      : pendNews.map(n => `
-        <div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:10px;">
-          ${n.image ? `<img src="${n.image}" style="width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:6px;">` : ""}
-          ${n.videoData ? `<video controls src="${n.videoData}" style="width:100%;max-height:160px;border-radius:8px;margin-bottom:6px;"></video>` : ""}
-          <div style="font-size:11px;font-weight:700;color:#0369a1;">✍️ ${n.authorName} • 📍 ${n.location} (${n.scope})</div>
-          <h4 style="font-size:15px;font-weight:800;margin:4px 0;">${n.title}</h4>
-          <p style="font-size:13px;color:#374151;margin-bottom:8px;">${n.body}</p>
-          <div style="display:flex;gap:8px;">
-            <button class="btn-success" onclick="approveReporterNews('${n.id}', '${n.authorId}')">✅ Approve & Publish</button>
-            <button class="btn-danger" onclick="deleteNewsById('${n.id}')">❌ Reject</button>
-          </div>
-        </div>
-      `).join("");
-
     document.getElementById("liveNewsManageList").innerHTML = liveNews.length === 0
       ? `<p style="color:#64748b;font-size:13px;">పబ్లిష్ అయిన వార్తలు లేవు.</p>`
       : liveNews.map(n => `
         <div style="border:1px solid #e2e8f0;border-radius:10px;padding:9px;margin-bottom:8px;display:flex;gap:8px;align-items:center;">
           ${n.image ? `<img src="${n.image}" style="width:56px;height:50px;object-fit:cover;border-radius:6px;flex-shrink:0;">` : ""}
           <div style="flex:1;min-width:0;">
-            <div style="font-size:10px;font-weight:700;color:#0369a1;">📍 ${n.location} • ${formatTime(n.createdAtMs)}</div>
+            <div style="font-size:10px;font-weight:700;color:#0369a1;">📍 ${n.location} • ✍️ ${n.authorName || 'Desk'}</div>
             <h4 style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${n.title}</h4>
           </div>
           <button class="${n.isTopNews ? "btn-warn" : "btn-success"}" onclick="toggleTopNews('${n.id}', ${!n.isTopNews})">
@@ -1428,7 +1456,6 @@
     document.querySelectorAll("#adminDashboard .scope-pill").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     document.getElementById("admSubPost").style.display = sub === "post" ? "block" : "none";
-    document.getElementById("admSubNews").style.display = sub === "newsApp" ? "block" : "none";
     document.getElementById("admSubManageNews").style.display = sub === "manageNews" ? "block" : "none";
     document.getElementById("admSubEmp").style.display = sub === "empApp" ? "block" : "none";
     document.getElementById("admSubSettings").style.display = sub === "settings" ? "block" : "none";
@@ -1442,7 +1469,7 @@
 
   window.setReporterStatus = async (repId, status) => {
     await updateDoc(doc(db, "reporters", repId), { status });
-    alert("✅ రిపోర్టర్ అప్రూవ్ అయ్యారు!");
+    alert("✅ రిపోర్టర్ అప్రూవ్ అయ్యారు! ఇప్పుడు డైరెక్ట్‌గా వార్తలు పబ్లిష్ చేయగలరు.");
   };
 
   window.rejectAndDeleteReporter = async (repId, email, phone) => {
@@ -1462,16 +1489,6 @@
   window.toggleSecondAdmin = async (repId, makeAdmin) => {
     await updateDoc(doc(db, "reporters", repId), { isSecondAdmin: makeAdmin });
     alert(makeAdmin ? "🛡️ 2nd Admin యాక్సెస్ ఇవ్వబడింది!" : "2nd Admin యాక్సెస్ తొలగించబడింది.");
-  };
-
-  window.approveReporterNews = async (newsId, authorId) => {
-    await updateDoc(doc(db, "news", newsId), { status: "approved" });
-    if (authorId && authorId !== "admin") {
-      try {
-        await updateDoc(doc(db, "reporters", authorId), { approvedCount: increment(1) });
-      } catch (e) {}
-    }
-    alert("✅ వార్త పబ్లిష్ అయింది!");
   };
 
   window.deleteNewsById = async (newsId) => {
@@ -1513,6 +1530,13 @@
             requestedAt: Date.now()
           }
         }, { merge: true });
+
+        await sendOneSignalPush({
+          title: "📢 2nd Admin Ad Approval Request",
+          message: `${currentUser.name} కొత్త Ad అప్రూవల్ కోసం పంపారు.`,
+          adminsOnly: true
+        });
+
         alert("📩 మీ Ad మార్పు రిక్వెస్ట్ Main Admin అప్రూవల్‌కు పంపబడింది!");
       } else {
         await setDoc(doc(db, "settings", "main"), {
@@ -1587,7 +1611,7 @@
     const badge = document.getElementById("notifBadge");
     if (isAnyAdmin()) {
       const adPend = isMainAdminUser() && siteSettings.pendingAdRequest ? 1 : 0;
-      const cnt = allNews.filter(n => n.status === "pending").length + allReporters.filter(r => r.status === "pending").length + adPend;
+      const cnt = allReporters.filter(r => r.status === "pending").length + adPend;
       badge.style.display = cnt > 0 ? "flex" : "none";
       badge.textContent = cnt;
     } else {
@@ -1600,13 +1624,11 @@
   window.openNotifications = () => {
     const box = document.getElementById("notifList");
     if (isAnyAdmin()) {
-      const pN = allNews.filter(n => n.status === "pending").length;
       const pE = allReporters.filter(r => r.status === "pending").length;
       const pA = isMainAdminUser() && siteSettings.pendingAdRequest ? 1 : 0;
       box.innerHTML = `
         <div style="background:#fef3c7;padding:10px;border-radius:8px;font-size:13px;font-weight:700;">
           • ${pE} కొత్త రిపోర్టర్ రిక్వెస్ట్లు<br>
-          • ${pN} కొత్త వార్తల అప్రూవల్ రిక్వెస్ట్లు<br>
           ${isMainAdminUser() ? `• ${pA} Ad బ్యానర్ అప్రూవల్ రిక్వెస్ట్లు` : ""}
         </div>
         <button class="btn-primary" style="margin-top:10px;" onclick="document.getElementById('notifModal').style.display='none';switchTab('more');">Admin Panel తెరవండి</button>
@@ -1674,7 +1696,6 @@
     return lines;
   }
 
-  // BRANDED NEWS CARD DOWNLOAD WITH YELLOW MASTHEAD HEADER
   window.downloadBrandedNewsCard = async () => {
     if (!activeArticle) return;
     const W = 800;
@@ -1703,7 +1724,6 @@
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, totalH);
 
-    // Top Yellow Masthead Header
     ctx.fillStyle = "#ffee00";
     ctx.fillRect(0, 0, W, headerH);
 
@@ -1762,7 +1782,6 @@
       y += line === "" ? 18 : 34;
     }
 
-    // Bottom Yellow + Blue Brand Footer
     ctx.fillStyle = "#ffee00";
     ctx.fillRect(0, totalH - footerH, W, footerH);
     ctx.fillStyle = "#072b6b";
